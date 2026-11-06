@@ -1,0 +1,527 @@
+/*! Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+/* =============================================
+   Landing component scope
+   EVERY rule below is scoped under
+   #landing-ofertas-component so it never leaks
+   into the host page (falabella.com).
+   ============================================= */
+
+/* Initial hidden state — avoids flashing the
+   unbuilt catalog before the product data loads. */
+#landing-ofertas-component .isHiddenBeforeLoader {
+   display: none;
+}
+#landing-ofertas-component
+   .categories-wrapper.isHiddenBeforeLoader {
+   display: block;
+   visibility: hidden;
+}
+
+/* =============================================
+   Reset / normalize (scoped)
+   The html/body rules from normalize are not
+   kept: the host owns them. Instead, the two
+   inherited properties are applied to the
+   component root.
+   ============================================= */
+#landing-ofertas-component {
+   line-height: 1.15;
+   -webkit-text-size-adjust: 100%;
+}
+#landing-ofertas-component h3 {
+   margin: 0;
+}
+#landing-ofertas-component p {
+   margin: 0;
+   overflow-wrap: break-word;
+}
+#landing-ofertas-component main {
+   display: block;
+}
+#landing-ofertas-component h1 {
+   font-size: 2em;
+   margin: 0.67em 0;
+}
+#landing-ofertas-component hr {
+   box-sizing: content-box;
+   height: 0;
+   overflow: visible;
+}
+#landing-ofertas-component pre {
+   font-family: monospace, monospace;
+   font-size: 1em;
+}
+#landing-ofertas-component a {
+   background-color: transparent;
+}
+#landing-ofertas-component abbr[title] {
+   border-bottom: none;
+   text-decoration: underline;
+   text-decoration: underline dotted;
+}
+#landing-ofertas-component b,
+#landing-ofertas-component strong {
+   font-weight: bolder;
+}
+#landing-ofertas-component code,
+#landing-ofertas-component kbd,
+#landing-ofertas-component samp {
+   font-family: monospace, monospace;
+   font-size: 1em;
+}
+#landing-ofertas-component small {
+   font-size: 80%;
+}
+#landing-ofertas-component sub,
+#landing-ofertas-component sup {
+   font-size: 75%;
+   line-height: 0;
+   position: relative;
+   vertical-align: baseline;
+}
+#landing-ofertas-component sub {
+   bottom: -0.25em;
+}
+#landing-ofertas-component sup {
+   top: -0.5em;
+}
+#landing-ofertas-component img {
+   border-style: none;
+}
+#landing-ofertas-component button,
+#landing-ofertas-component input,
+#landing-ofertas-component optgroup,
+#landing-ofertas-component select,
+#landing-ofertas-component textarea {
+   font-family: inherit;
+   font-size: 100%;
+   line-height: 1.15;
+   margin: 0;
+}
+#landing-ofertas-component button,
+#landing-ofertas-component input {
+   overflow: visible;
+}
+#landing-ofertas-component button,
+#landing-ofertas-component select {
+   text-transform: none;
+}
+#landing-ofertas-component button,
+#landing-ofertas-component [type='button'],
+#landing-ofertas-component [type='reset'],
+#landing-ofertas-component [type='submit'] {
+   -webkit-appearance: button;
+}
+#landing-ofertas-component button::-moz-focus-inner,
+#landing-ofertas-component [type='button']::-moz-focus-inner,
+#landing-ofertas-component [type='reset']::-moz-focus-inner,
+#landing-ofertas-component [type='submit']::-moz-focus-inner {
+   border-style: none;
+   padding: 0;
+}
+#landing-ofertas-component button:-moz-focusring,
+#landing-ofertas-component [type='button']:-moz-focusring,
+#landing-ofertas-component [type='reset']:-moz-focusring,
+#landing-ofertas-component [type='submit']:-moz-focusring {
+   outline: 1px dotted ButtonText;
+}
+#landing-ofertas-component fieldset {
+   padding: 0.35em 0.75em 0.625em;
+}
+#landing-ofertas-component legend {
+   box-sizing: border-box;
+   color: inherit;
+   display: table;
+   max-width: 100%;
+   padding: 0;
+   white-space: normal;
+}
+#landing-ofertas-component progress {
+   vertical-align: baseline;
+}
+#landing-ofertas-component textarea {
+   overflow: auto;
+}
+#landing-ofertas-component [type='checkbox'],
+#landing-ofertas-component [type='radio'] {
+   box-sizing: border-box;
+   padding: 0;
+}
+#landing-ofertas-component [type='number']::-webkit-inner-spin-button,
+#landing-ofertas-component [type='number']::-webkit-outer-spin-button {
+   height: auto;
+}
+#landing-ofertas-component [type='search'] {
+   -webkit-appearance: textfield;
+   outline-offset: -2px;
+}
+#landing-ofertas-component [type='search']::-webkit-search-decoration {
+   -webkit-appearance: none;
+}
+#landing-ofertas-component ::-webkit-file-upload-button {
+   -webkit-appearance: button;
+   font: inherit;
+}
+#landing-ofertas-component details {
+   display: block;
+}
+#landing-ofertas-component summary {
+   display: list-item;
+}
+#landing-ofertas-component template {
+   display: none;
+}
+#landing-ofertas-component [hidden] {
+   display: none;
+}
+
+/* =============================================
+   Landing styles (scoped)
+   ============================================= */
+#landing-ofertas-component {
+   font-family: Lato, serif;
+}
+#landing-ofertas-component .banner {
+   display: block;
+   width: 100%;
+}
+#landing-ofertas-component .nav {
+   display: flex;
+   padding-bottom: 0.8rem;
+   gap: 0.5rem;
+   overflow-x: auto;
+   scroll-snap-type: x mandatory;
+   margin-top: 0.5rem !important;
+}
+#landing-ofertas-component .nav-item {
+   font-size: 14px;
+   color: #202020;
+   border: 1px solid #e7e7e7;
+   border-radius: 7px;
+   padding: 0.5rem 1rem;
+   text-decoration: none;
+   scroll-snap-align: start;
+   transition: 0.5s;
+   white-space: nowrap;
+}
+#landing-ofertas-component .nav-item--selected {
+   background-color: #202020;
+   color: #fff;
+}
+#landing-ofertas-component .categories-wrapper {
+   width: 100%;
+   background-color: #f5f5f5;
+   height: auto;
+   padding: 1rem 0;
+}
+#landing-ofertas-component .categories-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+   gap: 0.5rem;
+}
+#landing-ofertas-component .cards-container {
+   display: grid;
+   grid-template-columns: repeat(6, 1fr);
+   gap: 1rem;
+   max-width: 1700px;
+   margin: auto;
+}
+#landing-ofertas-component .card {
+   width: 100%;
+   background: #fff;
+   border-radius: 12px;
+   border: 1px solid #eee;
+   box-shadow: #0000000a 0 3px 5px;
+   transition: transform 0.3s ease;
+   overflow: hidden;
+   content-visibility: auto;
+   contain-intrinsic-size: none auto 320px;
+}
+#landing-ofertas-component .card:hover {
+   transform: translateY(-4px);
+}
+#landing-ofertas-component .card__link {
+   display: flex;
+   flex-direction: column;
+   width: 100%;
+   height: 100%;
+   text-decoration: none;
+   box-sizing: border-box;
+}
+#landing-ofertas-component .card__media {
+   position: relative;
+   padding: 0.5rem;
+   border-bottom: 1px solid #f5f5f5;
+}
+#landing-ofertas-component .card__img {
+   display: block;
+   width: 100%;
+   height: auto;
+   border-radius: 10px;
+   aspect-ratio: 1 / 1;
+   object-fit: cover;
+}
+#landing-ofertas-component .card__badge {
+   position: absolute;
+   bottom: 0rem;
+   right: 0.5rem;
+   color: #fff;
+   font-weight: 700;
+   font-size: 13px;
+   padding: 0.3rem 0.9rem;
+   border-radius: 4px;
+   margin: 0;
+}
+#landing-ofertas-component .card__content {
+   display: flex;
+   flex-direction: column;
+   flex-grow: 1;
+   padding: 1rem;
+}
+#landing-ofertas-component .card__title {
+   font-size: 13.5px;
+   color: #333;
+   line-height: 1.4;
+   font-weight: 400;
+   margin-bottom: 0.7rem;
+}
+#landing-ofertas-component .card__footer {
+   margin-top: auto;
+}
+#landing-ofertas-component .card__footer-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   width: 100%;
+}
+#landing-ofertas-component .card__discounts {
+   display: flex;
+   align-items: baseline;
+   gap: 4px;
+}
+#landing-ofertas-component .card__discount-main {
+   font-size: 19px;
+   font-weight: 700;
+   color: #202020;
+}
+#landing-ofertas-component .card__discount-plus {
+   font-size: 19px;
+   font-weight: 700;
+   color: #1a9e35;
+}
+#landing-ofertas-component .card__price {
+   font-size: 18px;
+   font-weight: 700;
+   color: #000;
+   margin: 0;
+}
+#landing-ofertas-component .card__cmr-logo {
+   max-width: 50px;
+   height: auto;
+}
+#landing-ofertas-component .seo {
+   width: 100%;
+   box-sizing: content-box;
+   padding: 2rem 0;
+}
+#landing-ofertas-component .seo__heading {
+   font-weight: 400;
+   font-size: 18px;
+   margin-bottom: 1.5rem;
+   color: #181818 !important;
+}
+#landing-ofertas-component .seo__text {
+   font-size: 14.5px;
+   line-height: 22px;
+}
+#landing-ofertas-component .seo__text > strong {
+   color: #6a6a6a;
+}
+#landing-ofertas-component .seo__toggle-btn {
+   display: block;
+   margin: 1.5rem 0 0;
+   padding: 0.8rem 1.2rem;
+   border: 1px solid rgb(163, 163, 163);
+   font-weight: 700;
+   background-color: transparent;
+   color: #4d4d4d;
+   cursor: pointer;
+   font-size: 12px;
+   border-radius: 5px;
+   transition: 0.3s;
+   text-transform: uppercase;
+   font-family: Lato, sans-serif;
+}
+#landing-ofertas-component .seo__toggle-btn:hover {
+   background-color: #d9d9d9;
+}
+#landing-ofertas-component .seo__container > :not(.seo__toggle-btn) {
+   color: #888;
+}
+#landing-ofertas-component .seo__content {
+   display: none;
+   margin-top: 1rem;
+}
+#landing-ofertas-component .loader {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 100%;
+   padding: 60px 0;
+}
+#landing-ofertas-component .loader__spinner {
+   width: 40px;
+   height: 40px;
+   border: 3px solid #f0f0f0;
+   border-top-color: #aad500;
+   border-radius: 50%;
+   animation: spin 0.8s linear infinite;
+}
+#landing-ofertas-component .catalog-fallback {
+   padding: 3rem 0;
+}
+#landing-ofertas-component .catalog-fallback__content {
+   max-width: 480px;
+   margin: 0 auto;
+   background-color: #fff;
+   border: 1px solid #e7e7e7;
+   border-radius: 12px;
+   padding: 2rem 1.5rem;
+   text-align: center;
+   box-shadow: #0000000a 0 3px 5px;
+}
+#landing-ofertas-component .catalog-fallback__title {
+   font-size: 1.25rem;
+   font-weight: 700;
+   color: #202020;
+   margin: 0 0 0.75rem;
+}
+#landing-ofertas-component .catalog-fallback__text {
+   font-size: 14px;
+   line-height: 1.5;
+   color: #5a5a5a;
+   margin: 0 0 1.5rem;
+   text-wrap: balance;
+}
+#landing-ofertas-component .catalog-fallback__cta {
+   display: inline-block;
+   background-color: #202020;
+   color: #fff;
+   font-weight: 700;
+   font-size: 14px;
+   line-height: 1.2;
+   text-decoration: none;
+   border: none;
+   border-radius: 7px;
+   padding: 0.75rem 1.5rem;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+}
+#landing-ofertas-component .catalog-fallback__cta:hover {
+   background-color: #3a3a3a;
+}
+#landing-ofertas-component .catalog-fallback__cta:focus-visible {
+   outline: 2px solid #aad500;
+   outline-offset: 2px;
+}
+#landing-ofertas-component .u-max-width {
+   width: 95%;
+   max-width: 1450px;
+   margin: auto;
+}
+@keyframes spin {
+   to {
+      transform: rotate(360deg);
+   }
+}
+@media (min-width: 768px) {
+   #landing-ofertas-component .nav {
+      margin: 1.2rem auto !important;
+      padding: 0;
+   }
+   #landing-ofertas-component .categories-wrapper {
+      padding: 1.5rem 0;
+   }
+}
+@media (min-width: 1024px) {
+   #landing-ofertas-component .categories-container {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.7rem;
+   }
+}
+@media (min-width: 1200px) {
+   #landing-ofertas-component .card {
+      contain-intrinsic-size: none auto 325px;
+   }
+}
+@media (min-width: 1500px) {
+   #landing-ofertas-component .card {
+      contain-intrinsic-size: none auto 355px;
+   }
+}
+
+/* =============================================
+   Component isolation
+   Prevent inherited Falabella.com styles from
+   affecting links/buttons inside the component.
+   ============================================= */
+
+#landing-ofertas-component a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#landing-ofertas-component .card__link {
+  color: inherit;
+  text-decoration: none;
+}
+#landing-ofertas-component .card__link:hover,
+#landing-ofertas-component .card__link:visited,
+#landing-ofertas-component .card__link:active {
+  color: inherit;
+  text-decoration: none;
+}
+
+#landing-ofertas-component .nav-item {
+  color: #202020;
+  text-decoration: none;
+}
+#landing-ofertas-component .nav-item:hover,
+#landing-ofertas-component .nav-item:visited,
+#landing-ofertas-component .nav-item:active {
+  color: #202020;
+  text-decoration: none;
+}
+#landing-ofertas-component .nav-item--selected,
+#landing-ofertas-component .nav-item--selected:hover,
+#landing-ofertas-component .nav-item--selected:visited,
+#landing-ofertas-component .nav-item--selected:active {
+  color: #fff;
+  background-color: #202020;
+}
+
+#landing-ofertas-component .seo__toggle-btn {
+  color: #4d4d4d;
+  text-decoration: none;
+}
+#landing-ofertas-component .seo__toggle-btn:hover,
+#landing-ofertas-component .seo__toggle-btn:visited,
+#landing-ofertas-component .seo__toggle-btn:active {
+  color: #4d4d4d;
+  text-decoration: none;
+}
+
+#landing-ofertas-component .catalog-fallback__cta {
+  color: #fff;
+  text-decoration: none;
+  background-color: #202020;
+}
+#landing-ofertas-component .catalog-fallback__cta:hover,
+#landing-ofertas-component .catalog-fallback__cta:visited,
+#landing-ofertas-component .catalog-fallback__cta:active {
+  color: #fff;
+  text-decoration: none;
+  background-color: #3a3a3a;
+}
