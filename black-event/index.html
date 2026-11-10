@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Landing Ofertas Promociones Falabella</title>
+   </head>
+   <body>
+      <div id="landing-ofertas-component">
+         <link rel="stylesheet" href="./style.css" />
+         <style>
+            #landing-ofertas-component .category-menu__img {
+               height: 48px;
+               width: auto;
+               cursor: pointer;
+               border-radius: 7px;
+            }
+            #landing-ofertas-component .category-menu__img--selected {
+               outline: 2px solid #aad500;
+               outline-offset: 2px;
+            }
+         </style>
+         <script>
+            ;(function () {
+               // Hide until the stylesheet loads to prevent flash of unstyled content (FOUC).
+               let root = document.getElementById('landing-ofertas-component')
+               if (!root) return
+               let reveal = function () {
+                  root.style.visibility = ''
+               }
+               root.style.visibility = 'hidden'
+               let css = root.querySelector('link[rel="stylesheet"]')
+               if (css.sheet) {
+                  reveal()
+               } else {
+                  css.addEventListener('load', reveal)
+                  css.addEventListener('error', reveal)
+               }
+            })()
+         </script>
+         <picture>
+            <source
+               media="(min-width: 768px)"
+               srcset="
+                  https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt3bf3393f4b8c6027/6a112eaa2e3d2d9b37636a94/Cross-Lo-ultimo-llega-primero-dk.webp?auto=webp&amp;quality=70&amp;width=90p
+               " />
+            <img
+               class="banner"
+               src="https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt4f9554165cdd1022/6a10de1aa4462d78604703a9/crossbanner-Lo-ultimo-llega-primero-mb.webp?auto=webp&amp;quality=70&amp;width=90p"
+               alt="Landing Ofertas Promociones Falabella 2026"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async" />
+         </picture>
+         <!-- <picture>
+            <source
+               media="(min-width: 768px)"
+               srcset="
+                  https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltc7e4f55649694265/6aee03a57111f52a712f8556/Header_landing_ofertas_Madrugon_desk.jpg
+               " />
+            <img
+               class="banner"
+               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt7d8393a1e8ea6d6d/6aee03a4d194d63b69d445a4/Header_landing_ofertas_Madrugon_mob.jpg"
+               alt="Landing Ofertas Promociones Falabella 2026"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async" />
+         </picture> -->
+
+         <div class="loader" id="loader">
+            <div class="loader__spinner"></div>
+         </div>
+
+         <div class="main-container">
+            <!-- <nav class="nav u-max-width"></nav> -->
+            <nav class="nav u-max-width" aria-label="Categorías de productos">
+               <img
+                  class="category-menu__img category-menu__img--selected"
+                  data-category="all"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt398bd5ae88cf6d79/6aede9f4752ef53e05d99e9d/Buttonbanner1-Vertodo.jpg"
+                  alt="Ver todo"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Tecno"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt4e22480a40974ed0/6aede9f4a9851d0ff90bd458/Buttonbanner2-Tecno.jpg"
+                  alt="Tecno"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Belleza"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb1085b2feecf87d5/6aede9f41a6f6e5a4853d9a0/Buttonbanner3-Belleza.jpg"
+                  alt="Belleza"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Hombre"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltd419e950a2e665be/6aede9f4568c2e7c3e57029c/Buttonbanner4-Hombre.jpg"
+                  alt="Hombre"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Mujer"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltf9c29ae4e9ec08c7/6aede9f4031800c945e5754f/Buttonbanner5-Mujer.jpg"
+                  alt="Mujer"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Hogar"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltba7a23d3c32da3b7/6aede9f4b05ce7d7d916fcff/Buttonbanner6-Hogar.jpg"
+                  alt="Hogar"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Juguetes"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5485e91c98a9e728/6aede9f4568c2e1bf1570298/Buttonbanner7-Juguetes.jpg"
+                  alt="Juguetes"
+                  role="button"
+                  tabindex="0" />
+            </nav>
+
+            <section class="categories-wrapper isHiddenBeforeLoader">
+               <section class="categories-container u-max-width"></section>
+               <div class="catalog-fallback" id="catalogFallback" hidden>
+                  <div class="catalog-fallback__content">
+                     <h2 class="catalog-fallback__title">
+                        No pudimos cargar las ofertas
+                     </h2>
+                     <p class="catalog-fallback__text">
+                        En este momento no podemos mostrar las ofertas de esta
+                        página. Puedes continuar explorando todas las ofertas
+                        disponibles en nuestro sitio principal.
+                     </p>
+                     <a
+                        class="catalog-fallback__cta"
+                        href="https://www.falabella.com.co/falabella-co"
+                        target="_top"
+                        >Ir a Falabella</a
+                     >
+                  </div>
+               </div>
+            </section>
+
+            <section>
+               <div class="seo isHiddenBeforeLoader">
+                  <div class="seo__container u-max-width">
+                     <h1 class="seo__heading">
+                        Promociones Ofertas y Descuentos Falabella
+                     </h1>
+                     <p class="seo__text">
+                        <strong
+                           >Bienvenido a Falabella, donde las mejores
+                           oportunidades te esperan.</strong
+                        >
+                        Aquí encontrarás increíbles
+                        <strong>promociones, ofertas y descuentos</strong>
+                        en tecnología, moda, hogar y mucho más. Aprovecha los
+                        beneficios exclusivos de la
+                        <strong>tarjeta Falabella</strong>
+                        y disfruta de precios especiales en miles de productos.
+                        ¡Compra fácil, rápido y al mejor precio en Falabella!
+                     </p>
+
+                     <div class="seo__content" id="seoContent">
+                        <p class="seo__text">
+                           Aprovecha las mejores
+                           <strong>promociones Falabella</strong>
+                           y encuentra increíbles
+                           <strong>descuentos Falabella</strong>
+                           en una gran variedad de productos. Descubre las
+                           mejores
+                           <strong>ofertas Falabella</strong>
+                           en tecnología, moda y hogar. En
+                           <strong>Falabella Colombia</strong>
+                           , podrás comprar
+                           <strong>Falabella celulares</strong>
+                           , elegir entre una amplia selección de
+                           <strong>Falabella perfumes</strong>
+                           y disfrutar de beneficios exclusivos con la
+                           <strong>tarjeta Falabella</strong>
+                           . Visita la
+                           <strong>tienda Falabella</strong>
+                           y consulta el
+                           <strong>Falabella teléfono</strong>
+                           para obtener más información. Encuentra el
+                           <strong>Falabella TV</strong>
+                           ideal, los mejores
+                           <strong>computadores Falabella</strong>
+                           y
+                           <strong>tenis Falabella</strong>
+                           para cualquier ocasión. Si buscas comodidad, descubre
+                           los
+                           <strong>colchones Falabella</strong>
+                           y la última tecnología con
+                           <strong>Falabella iPhone</strong>
+                           . También tenemos variedad en
+                           <strong>Falabella juguetes</strong>
+                           y las mejores
+                           <strong>Falabella lavadoras</strong>
+                           . No te pierdas las
+                           <strong>Falabella ofertas</strong>
+                           y las mejores
+                           <strong>promociones Falabella</strong>
+                           . ¡Compra con calidad y ahorro!
+                        </p>
+                     </div>
+
+                     <button class="seo__toggle-btn">Ver más</button>
+                  </div>
+               </div>
+            </section>
+
+            <template id="product-template">
+               <div class="card">
+                  <a class="card__link" href="#" target="_blank">
+                     <div class="card__media">
+                        <img
+                           class="card__img"
+                           src=""
+                           alt="Producto"
+                           loading="lazy"
+                           decoding="async"
+                           width="300"
+                           height="300" />
+                        <p class="card__badge"></p>
+                     </div>
+
+                     <div class="card__content">
+                        <h3 class="card__title"></h3>
+
+                        <div class="card__footer">
+                           <div class="card__prices"></div>
+                        </div>
+                     </div>
+                  </a>
+               </div>
+            </template>
+         </div>
+         <button
+            class="back-to-top"
+            id="backToTop"
+            type="button"
+            aria-label="Volver arriba">
+            ↑
+         </button>
+         <script src="./script.js"></script>
+      </div>
+   </body>
+</html>

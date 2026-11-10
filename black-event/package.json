@@ -1,0 +1,15 @@
+{
+  "name": "landing-ofertas-shareable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Componente de landing de ofertas Falabella (HTML/CSS/JS estaticos) con herramientas de staging.",
+  "scripts": {
+    "excel-to-json": "node tools/excel-to-json.js",
+    "serve": "npx --yes serve .",
+    "staging": "surge ./ landing-ofertas-staging.surge.sh"
+  },
+  "devDependencies": {
+    "surge": "^0.43.1",
+    "xlsx": "^0.18.5"
+  }
+}
