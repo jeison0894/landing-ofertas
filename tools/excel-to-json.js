@@ -207,6 +207,17 @@ function parseOrderSellout(value) {
   return number
 }
 
+// Excel files usually carry full-size media URLs (e.g. w=1200,h=1200). The
+// landing only renders small thumbnails, so the width/height parameters are
+// rewritten right before writing data.json to keep the page light.
+const IMAGE_SIZE = 200
+
+function resizeImageUrl(value) {
+  return value
+    .replace(/([^A-Za-z0-9_])w=\d+/g, `$1w=${IMAGE_SIZE}`)
+    .replace(/([^A-Za-z0-9_])h=\d+/g, `$1h=${IMAGE_SIZE}`)
+}
+
 function isValidHttpUrl(value) {
   if (typeof value !== 'string' || value.trim() === '') return false
   try {
@@ -435,7 +446,7 @@ function main() {
     products.push({
       title,
       urlProduct,
-      urlImage,
+      urlImage: resizeImageUrl(urlImage),
       category: categoryRaw,
       ...(offerStateRaw ? { offerState: offerStateRaw } : {}),
       startDate: startDate.value,
