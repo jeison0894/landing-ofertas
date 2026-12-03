@@ -23,7 +23,13 @@ npm install
 2. Convertirlo:
 
 ```bash
-npm run excel-to-json -- ./staging/ofertas.xlsx
+npm run excel-to-json
+```
+
+Por defecto usa `staging/ofertas.xlsx`. Para convertir otro archivo:
+
+```bash
+npm run excel-to-json -- ./ruta/otro.xlsx
 ```
 
 Genera/actualiza `data.json`. Las fechas del Excel se convierten automáticamente al formato que espera `script.js` (`M/D/YYYY h:mm:ss AM/PM`); no hay que formatearlas a mano.

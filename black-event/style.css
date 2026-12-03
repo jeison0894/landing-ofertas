@@ -1,5 +1,31 @@
 /*! Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap');
+
+/* Mont: used by the Cupones CTA in the category menu. */
+@font-face {
+   font-family: 'Mont';
+   src: url('https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/blt54c3231b3bb6ee89/6af735326541e91111b75584/Mont-Light.otf')
+      format('opentype');
+   font-weight: 300;
+   font-style: normal;
+   font-display: swap;
+}
+@font-face {
+   font-family: 'Mont';
+   src: url('https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/blt85b1c48b786ce82a/6af73534814d5cfc5f51b511/Mont-Regular.otf')
+      format('opentype');
+   font-weight: 400;
+   font-style: normal;
+   font-display: swap;
+}
+@font-face {
+   font-family: 'Mont';
+   src: url('https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5a7b8c3cf2e84c39/6af735341380e68c667e18c1/Mont-Bold.otf')
+      format('opentype');
+   font-weight: 700;
+   font-style: normal;
+   font-display: swap;
+}
 
 html,
 body {
@@ -7,7 +33,7 @@ body {
    padding: 0;
 }
 body {
-   padding-bottom: 160px;
+   padding-bottom: 2rem;
 }
 
 /* =============================================
@@ -20,6 +46,11 @@ body {
 /* Initial hidden state — avoids flashing the
    unbuilt catalog before the product data loads. */
 #landing-ofertas-component .isHiddenBeforeLoader {
+   display: none;
+}
+/* The nav keeps its own display rules further down, so this needs to be more
+   specific to stay hidden until the catalog is ready. */
+#landing-ofertas-component .nav.isHiddenBeforeLoader {
    display: none;
 }
 #landing-ofertas-component
@@ -332,7 +363,7 @@ body {
    margin: 0;
 }
 #landing-ofertas-component .card__cmr-logo {
-   max-width: 50px;
+   max-width: 44px;
    height: auto;
 }
 #landing-ofertas-component .seo {
@@ -382,8 +413,7 @@ body {
    display: flex;
    justify-content: center;
    align-items: center;
-   width: 100%;
-   padding: 60px 0;
+   height: 40px;
 }
 #landing-ofertas-component .loader__spinner {
    width: 40px;
@@ -551,7 +581,7 @@ body {
    align-content: flex-start;
    height: auto;
    min-height: 0;
-   gap: 2px;
+   gap: 5px;
 }
 #landing-ofertas-component .card__prices > * {
    margin-top: 0;
@@ -564,20 +594,37 @@ body {
    width: 100%;
    gap: 6px;
 }
+#landing-ofertas-component .card__price {
+   line-height: 1.2;
+}
+/* Area-based hierarchy: rendered area grows with font-size squared, so the
+   18px base price carries ~1.8x the visual weight of the 13.5px intermediate
+   price and ~3x the 10.5px smallest price, while the logo stays supporting. */
 #landing-ofertas-component .card__price--cmr {
    color: #e4022d;
    font-weight: 700;
-   font-size: 16px;
+   line-height: 1.15;
 }
 #landing-ofertas-component .card__price--offer {
-   color: #000;
+   color: #1a1a1a;
    font-weight: 700;
-   font-size: 16px;
 }
 #landing-ofertas-component .card__price--regular {
-   font-size: 12px;
-   color: #888;
+   color: #8a8a8a;
    text-decoration: line-through;
+}
+
+/* Prices are sized by their position in the block: 18px base (the former CMR
+   size), 13.5px intermediate and 10.5px smallest, keeping the existing
+   proportions for every card regardless of the price tiers it contains. */
+#landing-ofertas-component .card__price--primary {
+   font-size: 18px;
+}
+#landing-ofertas-component .card__price--secondary {
+   font-size: 13.5px;
+}
+#landing-ofertas-component .card__price--tertiary {
+   font-size: 12.5px;
 }
 
 /* =============================================
@@ -585,8 +632,8 @@ body {
    ============================================= */
 #landing-ofertas-component .nav {
    position: sticky;
-   top: 0;
-   z-index: 1000;
+   top: var(--falabella-header-offset, 0px);
+   z-index: 1;
    background-color: #fff;
    width: 100%;
    max-width: none;
@@ -607,11 +654,60 @@ body {
    .category-menu__img.category-menu__img--selected {
    outline: none;
 }
+/* Cupones CTA: a plain link at the end of the menu. It deliberately does not
+   use .category-menu__img or data-category, so the category filter ignores it. */
+#landing-ofertas-component .nav .category-menu__cta {
+   flex: 0 0 auto;
+   align-self: stretch;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   margin: 3px 0;
+   padding: 0 20px;
+   border-radius: 7px;
+   background-color: rgb(28, 255, 0);
+   color: #000;
+   font-family: 'Mont', sans-serif;
+   font-size: 14px;
+   font-weight: 700;
+   line-height: 1;
+   text-transform: uppercase;
+   text-decoration: none;
+   white-space: nowrap;
+   transition: background-color 0.2s ease;
+}
+#landing-ofertas-component .nav .category-menu__cta:hover {
+   background-color: rgb(22, 214, 0);
+}
+#landing-ofertas-component .nav .category-menu__cta:focus-visible {
+   outline: 2px solid #aad500;
+   outline-offset: 2px;
+}
+/* Forces Mont over any host-page rule that targets links/buttons with more
+   specificity (Falabella's stylesheet is loaded before this component). */
+#landing-ofertas-component .nav a.category-menu__cta {
+   font-family: 'Mont', 'Montserrat', 'Lato', Arial, sans-serif !important;
+   font-weight: 700 !important;
+}
+@media (min-width: 1024px) {
+   #landing-ofertas-component .nav .category-menu__cta {
+      align-self: stretch;
+      border-radius: 17px;
+      padding: 0 24px;
+   }
+}
+@media (max-width: 1023px) {
+   #landing-ofertas-component .nav .category-menu__cta {
+      align-self: stretch;
+      padding: 0 16px;
+      font-size: 12px;
+   }
+}
 @media (min-width: 1024px) {
    #landing-ofertas-component .nav {
       position: sticky;
-      top: 0;
-      z-index: 1000;
+      top: var(--falabella-header-offset, 0px);
+      z-index: 1;
       background-color: #fff;
       width: 100%;
       max-width: none;

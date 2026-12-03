@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="es">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Landing Ofertas Promociones Falabella</title>
+   </head>
+   <body>
+      <div id="landing-ofertas-component">
+         <style>
+            /*! Google Fonts */
+            @import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap);
+            body,
+            html {
+               margin: 0;
+               padding: 0;
+            }
+            body {
+               padding-bottom: 2rem;
+            }
+            #landing-ofertas-component .isHiddenBeforeLoader {
+               display: none;
+            }
+            #landing-ofertas-component .nav.isHiddenBeforeLoader {
+               display: none;
+            }
+            #landing-ofertas-component
+               .categories-wrapper.isHiddenBeforeLoader {
+               display: block;
+               visibility: hidden;
+            }
+            #landing-ofertas-component {
+               line-height: 1.15;
+               -webkit-text-size-adjust: 100%;
+            }
+            #landing-ofertas-component h3 {
+               margin: 0;
+            }
+            #landing-ofertas-component p {
+               margin: 0;
+               overflow-wrap: break-word;
+            }
+            #landing-ofertas-component main {
+               display: block;
+            }
+            #landing-ofertas-component h1 {
+               font-size: 2em;
+               margin: 0.67em 0;
+            }
+            #landing-ofertas-component hr {
+               box-sizing: content-box;
+               height: 0;
+               overflow: visible;
+            }
+            #landing-ofertas-component pre {
+               font-family: monospace, monospace;
+               font-size: 1em;
+            }
+            #landing-ofertas-component a {
+               background-color: transparent;
+            }
+            #landing-ofertas-component abbr[title] {
+               border-bottom: none;
+               text-decoration: underline;
+               text-decoration: underline dotted;
+            }
+            #landing-ofertas-component b,
+            #landing-ofertas-component strong {
+               font-weight: bolder;
+            }
+            #landing-ofertas-component code,
+            #landing-ofertas-component kbd,
+            #landing-ofertas-component samp {
+               font-family: monospace, monospace;
+               font-size: 1em;
+            }
+            #landing-ofertas-component small {
+               font-size: 80%;
+            }
+            #landing-ofertas-component sub,
+            #landing-ofertas-component sup {
+               font-size: 75%;
+               line-height: 0;
+               position: relative;
+               vertical-align: baseline;
+            }
+            #landing-ofertas-component sub {
+               bottom: -0.25em;
+            }
+            #landing-ofertas-component sup {
+               top: -0.5em;
+            }
+            #landing-ofertas-component img {
+               border-style: none;
+            }
+            #landing-ofertas-component button,
+            #landing-ofertas-component input,
+            #landing-ofertas-component optgroup,
+            #landing-ofertas-component select,
+            #landing-ofertas-component textarea {
+               font-family: inherit;
+               font-size: 100%;
+               line-height: 1.15;
+               margin: 0;
+            }
+            #landing-ofertas-component button,
+            #landing-ofertas-component input {
+               overflow: visible;
+            }
+            #landing-ofertas-component button,
+            #landing-ofertas-component select {
+               text-transform: none;
+            }
+            #landing-ofertas-component [type='button'],
+            #landing-ofertas-component [type='reset'],
+            #landing-ofertas-component [type='submit'],
+            #landing-ofertas-component button {
+               -webkit-appearance: button;
+            }
+            #landing-ofertas-component [type='button']::-moz-focus-inner,
+            #landing-ofertas-component [type='reset']::-moz-focus-inner,
+            #landing-ofertas-component [type='submit']::-moz-focus-inner,
+            #landing-ofertas-component button::-moz-focus-inner {
+               border-style: none;
+               padding: 0;
+            }
+            #landing-ofertas-component [type='button']:-moz-focusring,
+            #landing-ofertas-component [type='reset']:-moz-focusring,
+            #landing-ofertas-component [type='submit']:-moz-focusring,
+            #landing-ofertas-component button:-moz-focusring {
+               outline: 1px dotted ButtonText;
+            }
+            #landing-ofertas-component fieldset {
+               padding: 0.35em 0.75em 0.625em;
+            }
+            #landing-ofertas-component legend {
+               box-sizing: border-box;
+               color: inherit;
+               display: table;
+               max-width: 100%;
+               padding: 0;
+               white-space: normal;
+            }
+            #landing-ofertas-component progress {
+               vertical-align: baseline;
+            }
+            #landing-ofertas-component textarea {
+               overflow: auto;
+            }
+            #landing-ofertas-component [type='checkbox'],
+            #landing-ofertas-component [type='radio'] {
+               box-sizing: border-box;
+               padding: 0;
+            }
+            #landing-ofertas-component
+               [type='number']::-webkit-inner-spin-button,
+            #landing-ofertas-component
+               [type='number']::-webkit-outer-spin-button {
+               height: auto;
+            }
+            #landing-ofertas-component [type='search'] {
+               -webkit-appearance: textfield;
+               outline-offset: -2px;
+            }
+            #landing-ofertas-component
+               [type='search']::-webkit-search-decoration {
+               -webkit-appearance: none;
+            }
+            #landing-ofertas-component ::-webkit-file-upload-button {
+               -webkit-appearance: button;
+               font: inherit;
+            }
+            #landing-ofertas-component details {
+               display: block;
+            }
+            #landing-ofertas-component summary {
+               display: list-item;
+            }
+            #landing-ofertas-component template {
+               display: none;
+            }
+            #landing-ofertas-component [hidden] {
+               display: none;
+            }
+            #landing-ofertas-component {
+               font-family: Lato, serif;
+            }
+            #landing-ofertas-component .banner {
+               display: block;
+               width: 100%;
+            }
+            #landing-ofertas-component .nav {
+               display: flex;
+               padding-bottom: 0.8rem;
+               gap: 0.5rem;
+               overflow-x: auto;
+               scroll-snap-type: x mandatory;
+               margin-top: 0.5rem !important;
+            }
+            #landing-ofertas-component .nav-item {
+               font-size: 14px;
+               color: #202020;
+               border: 1px solid #e7e7e7;
+               border-radius: 7px;
+               padding: 0.5rem 1rem;
+               text-decoration: none;
+               scroll-snap-align: start;
+               transition: 0.5s;
+               white-space: nowrap;
+            }
+            #landing-ofertas-component .nav-item--selected {
+               background-color: #202020;
+               color: #fff;
+            }
+            #landing-ofertas-component .categories-wrapper {
+               width: 100%;
+               background-color: #161616;
+               height: auto;
+               padding: 1rem 0;
+            }
+            #landing-ofertas-component .categories-container {
+               display: grid;
+               grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+               gap: 0.5rem;
+            }
+            #landing-ofertas-component .cards-container {
+               display: grid;
+               grid-template-columns: repeat(6, 1fr);
+               gap: 1rem;
+               max-width: 1700px;
+               margin: auto;
+            }
+            #landing-ofertas-component .card {
+               width: 100%;
+               background: #fff;
+               border-radius: 12px;
+               border: none;
+               box-shadow: #0000000a 0 3px 5px;
+               transition: transform 0.3s ease;
+               overflow: hidden;
+               content-visibility: auto;
+               contain-intrinsic-size: none auto 320px;
+            }
+            #landing-ofertas-component .card:hover {
+               transform: translateY(-4px);
+            }
+            #landing-ofertas-component .card__link {
+               display: flex;
+               flex-direction: column;
+               width: 100%;
+               height: 100%;
+               text-decoration: none;
+               box-sizing: border-box;
+            }
+            #landing-ofertas-component .card__media {
+               position: relative;
+               padding: 0.5rem;
+               border-bottom: 1px solid #f5f5f5;
+            }
+            #landing-ofertas-component .card__img {
+               display: block;
+               width: 100%;
+               height: auto;
+               border-radius: 10px;
+               aspect-ratio: 1/1;
+               object-fit: cover;
+            }
+            #landing-ofertas-component .card__badge {
+               position: absolute;
+               bottom: 0;
+               right: 0.5rem;
+               color: #fff;
+               font-weight: 700;
+               font-size: 13px;
+               padding: 0.3rem 0.9rem;
+               border-radius: 4px;
+               margin: 0;
+            }
+            #landing-ofertas-component .card__content {
+               display: flex;
+               flex-direction: column;
+               flex-grow: 1;
+               padding: 1rem;
+            }
+            #landing-ofertas-component .card__title {
+               display: -webkit-box;
+               -webkit-line-clamp: 2;
+               -webkit-box-orient: vertical;
+               overflow: hidden;
+               min-height: 2.8em;
+               font-size: 13.5px;
+               color: #333;
+               line-height: 1.4;
+               font-weight: 400;
+               margin-bottom: 0.7rem;
+            }
+            #landing-ofertas-component .card__footer {
+               margin-top: 0;
+            }
+            #landing-ofertas-component .card__footer-row {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               width: 100%;
+            }
+            #landing-ofertas-component .card__discounts {
+               display: flex;
+               align-items: baseline;
+               gap: 4px;
+            }
+            #landing-ofertas-component .card__discount-main {
+               font-size: 19px;
+               font-weight: 700;
+               color: #202020;
+            }
+            #landing-ofertas-component .card__discount-plus {
+               font-size: 19px;
+               font-weight: 700;
+               color: #1a9e35;
+            }
+            #landing-ofertas-component .card__price {
+               font-size: 18px;
+               font-weight: 700;
+               color: #000;
+               margin: 0;
+            }
+            #landing-ofertas-component .card__cmr-logo {
+               max-width: 44px;
+               height: auto;
+            }
+            #landing-ofertas-component .seo {
+               width: 100%;
+               box-sizing: content-box;
+               padding: 2rem 0;
+            }
+            #landing-ofertas-component .seo__heading {
+               font-weight: 400;
+               font-size: 18px;
+               margin-bottom: 1.5rem;
+               color: #181818 !important;
+            }
+            #landing-ofertas-component .seo__text {
+               font-size: 14.5px;
+               line-height: 22px;
+            }
+            #landing-ofertas-component .seo__text > strong {
+               color: #6a6a6a;
+            }
+            #landing-ofertas-component .seo__toggle-btn {
+               display: block;
+               margin: 1.5rem 0 0;
+               padding: 0.8rem 1.2rem;
+               border: 1px solid #a3a3a3;
+               font-weight: 700;
+               background-color: transparent;
+               color: #4d4d4d;
+               cursor: pointer;
+               font-size: 12px;
+               border-radius: 5px;
+               transition: 0.3s;
+               text-transform: uppercase;
+               font-family: Lato, sans-serif;
+            }
+            #landing-ofertas-component .seo__toggle-btn:hover {
+               background-color: #d9d9d9;
+            }
+            #landing-ofertas-component
+               .seo__container
+               > :not(.seo__toggle-btn) {
+               color: #888;
+            }
+            #landing-ofertas-component .seo__content {
+               display: none;
+               margin-top: 1rem;
+            }
+            #landing-ofertas-component .loader {
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 40px;
+            }
+            #landing-ofertas-component .loader__spinner {
+               width: 40px;
+               height: 40px;
+               border: 3px solid #f0f0f0;
+               border-top-color: #aad500;
+               border-radius: 50%;
+               animation: spin 0.8s linear infinite;
+            }
+            #landing-ofertas-component .catalog-fallback {
+               padding: 3rem 0;
+            }
+            #landing-ofertas-component .catalog-fallback__content {
+               max-width: 480px;
+               margin: 0 auto;
+               background-color: #fff;
+               border: 1px solid #e7e7e7;
+               border-radius: 12px;
+               padding: 2rem 1.5rem;
+               text-align: center;
+               box-shadow: #0000000a 0 3px 5px;
+            }
+            #landing-ofertas-component .catalog-fallback__title {
+               font-size: 1.25rem;
+               font-weight: 700;
+               color: #202020;
+               margin: 0 0 0.75rem;
+            }
+            #landing-ofertas-component .catalog-fallback__text {
+               font-size: 14px;
+               line-height: 1.5;
+               color: #5a5a5a;
+               margin: 0 0 1.5rem;
+               text-wrap: balance;
+            }
+            #landing-ofertas-component .catalog-fallback__cta {
+               display: inline-block;
+               background-color: #202020;
+               color: #fff;
+               font-weight: 700;
+               font-size: 14px;
+               line-height: 1.2;
+               text-decoration: none;
+               border: none;
+               border-radius: 7px;
+               padding: 0.75rem 1.5rem;
+               cursor: pointer;
+               transition: background-color 0.3s ease;
+            }
+            #landing-ofertas-component .catalog-fallback__cta:hover {
+               background-color: #3a3a3a;
+            }
+            #landing-ofertas-component .catalog-fallback__cta:focus-visible {
+               outline: 2px solid #aad500;
+               outline-offset: 2px;
+            }
+            #landing-ofertas-component .u-max-width {
+               width: 95%;
+               max-width: 1450px;
+               margin: auto;
+            }
+            @keyframes spin {
+               to {
+                  transform: rotate(360deg);
+               }
+            }
+            @media (min-width: 768px) {
+               #landing-ofertas-component .nav {
+                  margin: 0 auto !important;
+                  padding: 0;
+               }
+               #landing-ofertas-component .categories-wrapper {
+                  padding: 1.5rem 0;
+               }
+            }
+            @media (min-width: 1024px) {
+               #landing-ofertas-component .categories-container {
+                  grid-template-columns: repeat(6, 1fr);
+                  gap: 0.7rem;
+               }
+            }
+            @media (min-width: 1200px) {
+               #landing-ofertas-component .card {
+                  contain-intrinsic-size: none auto 325px;
+               }
+            }
+            @media (min-width: 1500px) {
+               #landing-ofertas-component .card {
+                  contain-intrinsic-size: none auto 355px;
+               }
+            }
+            #landing-ofertas-component a {
+               color: inherit;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .card__link {
+               color: inherit;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .card__link:active,
+            #landing-ofertas-component .card__link:hover,
+            #landing-ofertas-component .card__link:visited {
+               color: inherit;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .nav-item {
+               color: #202020;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .nav-item:active,
+            #landing-ofertas-component .nav-item:hover,
+            #landing-ofertas-component .nav-item:visited {
+               color: #202020;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .nav-item--selected,
+            #landing-ofertas-component .nav-item--selected:active,
+            #landing-ofertas-component .nav-item--selected:hover,
+            #landing-ofertas-component .nav-item--selected:visited {
+               color: #fff;
+               background-color: #202020;
+            }
+            #landing-ofertas-component .seo__toggle-btn {
+               color: #4d4d4d;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .seo__toggle-btn:active,
+            #landing-ofertas-component .seo__toggle-btn:hover,
+            #landing-ofertas-component .seo__toggle-btn:visited {
+               color: #4d4d4d;
+               text-decoration: none;
+            }
+            #landing-ofertas-component .catalog-fallback__cta {
+               color: #fff;
+               text-decoration: none;
+               background-color: #202020;
+            }
+            #landing-ofertas-component .catalog-fallback__cta:active,
+            #landing-ofertas-component .catalog-fallback__cta:hover,
+            #landing-ofertas-component .catalog-fallback__cta:visited {
+               color: #fff;
+               text-decoration: none;
+               background-color: #3a3a3a;
+            }
+            #landing-ofertas-component .card__prices {
+               display: flex;
+               flex-direction: column;
+               align-items: flex-start;
+               justify-content: flex-start;
+               align-content: flex-start;
+               height: auto;
+               min-height: 0;
+               gap: 5px;
+            }
+            #landing-ofertas-component .card__prices > * {
+               margin-top: 0;
+               flex: 0 0 auto;
+            }
+            #landing-ofertas-component .card__price-row {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               width: 100%;
+               gap: 6px;
+            }
+            #landing-ofertas-component .card__price {
+               line-height: 1.2;
+            }
+            #landing-ofertas-component .card__price--cmr {
+               color: #e4022d;
+               font-weight: 700;
+               line-height: 1.15;
+            }
+            #landing-ofertas-component .card__price--offer {
+               color: #1a1a1a;
+               font-weight: 700;
+            }
+            #landing-ofertas-component .card__price--regular {
+               color: #8a8a8a;
+               text-decoration: line-through;
+            }
+            #landing-ofertas-component .card__price--primary {
+               font-size: 18px;
+            }
+            #landing-ofertas-component .card__price--secondary {
+               font-size: 13.5px;
+            }
+            #landing-ofertas-component .card__price--tertiary {
+               font-size: 12.5px;
+            }
+            #landing-ofertas-component .nav {
+               position: sticky;
+               top: var(--falabella-header-offset, 0);
+               z-index: 1;
+               background-color: #fff;
+               width: 100%;
+               max-width: none;
+               margin-left: auto;
+               margin-right: auto;
+               padding-top: 0.75rem;
+               padding-bottom: 0.75rem;
+               box-sizing: border-box;
+            }
+            #landing-ofertas-component .nav .category-menu__img {
+               transition: filter 0.2s ease;
+            }
+            #landing-ofertas-component .nav .category-menu__img:hover {
+               filter: brightness(1.1);
+            }
+            #landing-ofertas-component
+               .nav
+               .category-menu__img.category-menu__img--selected {
+               outline: 0;
+            }
+            @media (min-width: 1024px) {
+               #landing-ofertas-component .nav {
+                  position: sticky;
+                  top: var(--falabella-header-offset, 0);
+                  z-index: 1;
+                  background-color: #fff;
+                  width: 100%;
+                  max-width: none;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 8px;
+                  padding-top: 0.75rem;
+                  padding-bottom: 0.75rem;
+                  padding-left: 0;
+                  padding-right: 0;
+                  overflow: visible;
+                  scroll-snap-type: none;
+               }
+               #landing-ofertas-component .nav .category-menu__img {
+                  width: auto;
+                  height: 60px;
+                  flex: 0 0 auto;
+               }
+            }
+            @media (max-width: 1023px) {
+               #landing-ofertas-component .nav {
+                  width: 100%;
+                  max-width: none;
+                  margin-left: 0;
+                  margin-right: 0;
+                  padding-left: 2.5vw;
+                  padding-right: 2.5vw;
+               }
+               #landing-ofertas-component .nav .category-menu__img {
+                  flex: 0 0 26vw;
+                  width: 26vw;
+                  height: auto;
+               }
+            }
+            #landing-ofertas-component .back-to-top {
+               position: fixed;
+               right: 1.5rem;
+               bottom: 1.5rem;
+               z-index: 9999;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               width: 48px;
+               height: 48px;
+               border: none;
+               border-radius: 50%;
+               background-color: #fff;
+               color: #111;
+               font-size: 22px;
+               line-height: 1;
+               cursor: pointer;
+               opacity: 0;
+               visibility: hidden;
+               pointer-events: none;
+               box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+               transition:
+                  opacity 0.25s ease,
+                  visibility 0.25s ease,
+                  background-color 0.2s ease;
+            }
+            #landing-ofertas-component .back-to-top.is-visible {
+               opacity: 1;
+               visibility: visible;
+               pointer-events: auto;
+            }
+            #landing-ofertas-component .back-to-top:hover {
+               background-color: #f0f0f0;
+            }
+            #landing-ofertas-component .back-to-top:focus-visible {
+               outline: 2px solid #aad500;
+               outline-offset: 2px;
+            }
+            #landing-ofertas-component .category-menu__img {
+               height: 48px;
+               width: auto;
+               cursor: pointer;
+               border-radius: 7px;
+            }
+            #landing-ofertas-component .category-menu__img--selected {
+               outline: 2px solid #aad500;
+               outline-offset: 2px;
+            }
+         </style>
+
+         <!--   <picture>
+            <source
+               media="(min-width: 768px)"
+               srcset="
+                  https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt3bf3393f4b8c6027/6a112eaa2e3d2d9b37636a94/Cross-Lo-ultimo-llega-primero-dk.webp?auto=webp&amp;quality=70&amp;width=90p
+               " />
+            <img
+               class="banner"
+               src="https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt4f9554165cdd1022/6a10de1aa4462d78604703a9/crossbanner-Lo-ultimo-llega-primero-mb.webp?auto=webp&amp;quality=70&amp;width=90p"
+               alt="Landing Ofertas Promociones Falabella 2026"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async" />
+         </picture> -->
+         <picture class="isHiddenBeforeLoader">
+            <source
+               media="(min-width: 768px)"
+               srcset="
+                  https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt3915b299562ddafa/6afcab204780233e58c83462/Header_landing_ofertas_blackfriday_desk.jpg
+               " />
+            <img
+               class="banner"
+               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74291cc1f586e656/6afcab20eaf5cf3e6a12f33e/Header_landing_ofertas_blackfriday_mob.jpg"
+               alt="Landing Ofertas Promociones Falabella 2026"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async" />
+         </picture>
+
+         <div class="loader" id="loader">
+            <div class="loader__spinner"></div>
+         </div>
+
+         <div class="main-container">
+            <!-- <nav class="nav u-max-width"></nav> -->
+            <nav
+               class="nav u-max-width isHiddenBeforeLoader"
+               aria-label="Categorías de productos">
+               <img
+                  class="category-menu__img category-menu__img--selected"
+                  data-category="all"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt917bc8e1901e3dff/6afc570f766ec7506d52845c/Buttonbanner1-ofertas-desk.jpg"
+                  alt="Ver todo"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Tecno"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb3b2abb858269eee/6afc570f671008873ecf1eb1/Buttonbanner2-tecnologia-desk.jpg"
+                  alt="Tecno"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Belleza"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt361bd6b68d0b01de/6afc570f4a4ae3634ef9753e/Buttonbanner7-belleza-desk.jpg"
+                  alt="Belleza"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Hombre"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5296ac41db36eded/6afc570f77abc48249d3a547/Buttonbanner4-hombre-desk.jpg"
+                  alt="Hombre"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Mujer"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt94565827ceba8044/6afc570e84d6835e6b38c07d/Buttonbanner3-mujer-desk.jpg"
+                  alt="Mujer"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Hogar"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb6e4e5cd973c7669/6afc570f41bf97ab468a362a/Buttonbanner8-hogar-desk.jpg"
+                  alt="Hogar"
+                  role="button"
+                  tabindex="0" />
+               <img
+                  class="category-menu__img"
+                  data-category="Juguetes"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt97fb3391419c74d2/6afc570edeedcd3aa76ee2d2/Buttonbanner5-juguetes-desk.jpg"
+                  alt="Juguetes"
+                  role="button"
+                  tabindex="0" />
+            </nav>
+
+            <section class="categories-wrapper isHiddenBeforeLoader">
+               <section class="categories-container u-max-width"></section>
+               <div class="catalog-fallback" id="catalogFallback" hidden>
+                  <div class="catalog-fallback__content">
+                     <h2 class="catalog-fallback__title">
+                        No pudimos cargar las ofertas
+                     </h2>
+                     <p class="catalog-fallback__text">
+                        En este momento no podemos mostrar las ofertas de esta
+                        página. Puedes continuar explorando todas las ofertas
+                        disponibles en nuestro sitio principal.
+                     </p>
+                     <a
+                        class="catalog-fallback__cta"
+                        href="https://www.falabella.com.co/falabella-co"
+                        target="_top"
+                        >Ir a Falabella</a
+                     >
+                  </div>
+               </div>
+            </section>
+
+            <section>
+               <div class="seo isHiddenBeforeLoader">
+                  <div class="seo__container u-max-width">
+                     <h1 class="seo__heading">
+                        Promociones Ofertas y Descuentos Falabella
+                     </h1>
+                     <p class="seo__text">
+                        <strong
+                           >Bienvenido a Falabella, donde las mejores
+                           oportunidades te esperan.</strong
+                        >
+                        Aquí encontrarás increíbles
+                        <strong>promociones, ofertas y descuentos</strong>
+                        en tecnología, moda, hogar y mucho más. Aprovecha los
+                        beneficios exclusivos de la
+                        <strong>tarjeta Falabella</strong>
+                        y disfruta de precios especiales en miles de productos.
+                        ¡Compra fácil, rápido y al mejor precio en Falabella!
+                     </p>
+
+                     <div class="seo__content" id="seoContent">
+                        <p class="seo__text">
+                           Aprovecha las mejores
+                           <strong>promociones Falabella</strong>
+                           y encuentra increíbles
+                           <strong>descuentos Falabella</strong>
+                           en una gran variedad de productos. Descubre las
+                           mejores
+                           <strong>ofertas Falabella</strong>
+                           en tecnología, moda y hogar. En
+                           <strong>Falabella Colombia</strong>
+                           , podrás comprar
+                           <strong>Falabella celulares</strong>
+                           , elegir entre una amplia selección de
+                           <strong>Falabella perfumes</strong>
+                           y disfrutar de beneficios exclusivos con la
+                           <strong>tarjeta Falabella</strong>
+                           . Visita la
+                           <strong>tienda Falabella</strong>
+                           y consulta el
+                           <strong>Falabella teléfono</strong>
+                           para obtener más información. Encuentra el
+                           <strong>Falabella TV</strong>
+                           ideal, los mejores
+                           <strong>computadores Falabella</strong>
+                           y
+                           <strong>tenis Falabella</strong>
+                           para cualquier ocasión. Si buscas comodidad, descubre
+                           los
+                           <strong>colchones Falabella</strong>
+                           y la última tecnología con
+                           <strong>Falabella iPhone</strong>
+                           . También tenemos variedad en
+                           <strong>Falabella juguetes</strong>
+                           y las mejores
+                           <strong>Falabella lavadoras</strong>
+                           . No te pierdas las
+                           <strong>Falabella ofertas</strong>
+                           y las mejores
+                           <strong>promociones Falabella</strong>
+                           . ¡Compra con calidad y ahorro!
+                        </p>
+                     </div>
+
+                     <button class="seo__toggle-btn">Ver más</button>
+                  </div>
+               </div>
+            </section>
+
+            <template id="product-template">
+               <div class="card">
+                  <a class="card__link" href="#" target="_blank">
+                     <div class="card__media">
+                        <img
+                           class="card__img"
+                           src=""
+                           alt="Producto"
+                           loading="lazy"
+                           decoding="async"
+                           width="300"
+                           height="300" />
+                        <p class="card__badge"></p>
+                     </div>
+
+                     <div class="card__content">
+                        <h3 class="card__title"></h3>
+
+                        <div class="card__footer">
+                           <div class="card__prices"></div>
+                        </div>
+                     </div>
+                  </a>
+               </div>
+            </template>
+         </div>
+         <button
+            class="back-to-top"
+            id="backToTop"
+            type="button"
+            aria-label="Volver arriba">
+            ↑
+         </button>
+         <script>
+            ;(() => {
+               'use strict'
+               const e = {
+                     VERTODO: 'Ver Todo',
+                     TECNO: 'Tecno',
+                     BELLEZA: 'Belleza',
+                     HOMBRE: 'Hombre',
+                     MUJER: 'Mujer',
+                     HOGAR: 'Hogar',
+                     JUGUETES: 'Juguetes',
+                  },
+                  t = {
+                     LANZAMIENTO: {
+                        bgColor: '#AAD500',
+                        textColor: '#000',
+                        displayText: 'LANZAMIENTO',
+                     },
+                     AGOTADO: {
+                        bgColor: '#454545ff',
+                        textColor: '#fff',
+                        displayText: 'AGOTADO',
+                     },
+                     SOLO_X: { bgColor: '#e4022d', textColor: '#fff' },
+                     EXPIRADA: {
+                        bgColor: '#5E5E5E',
+                        textColor: '#ffffff',
+                        displayText: 'OFERTA EXPIRADA',
+                     },
+                     HOTSALE: {
+                        bgColor: null,
+                        bgImage: 'linear-gradient(90deg, #FF6B00, #EB0029)',
+                        textColor: '#fff',
+                        displayText: 'TOP OFERTAS HOT 🔥',
+                     },
+                     MUNDIAL: {
+                        bgColor: '#FFCD00',
+                        textColor: '#000',
+                        displayText: 'VIVE EL FÚTBOL',
+                     },
+                     MADRES: {
+                        bgColor: '#f1e4c0',
+                        textColor: '#000',
+                        displayText: 'REGALOS PARA MAMÁ',
+                     },
+                     PADRES: {
+                        bgColor: '#DED0BD',
+                        textColor: '#000',
+                        displayText: 'REGALOS PARA PAPÁ',
+                     },
+                     BLACK: {
+                        bgColor: '#00F400',
+                        textColor: '#000',
+                        displayText: 'PRECIOS BLACK',
+                     },
+                     DEFAULT: {
+                        bgColor: '#202020',
+                        textColor: '#fff',
+                        displayText: '',
+                     },
+                  },
+                  r = '[123]\\s*:\\s*\\$\\s?[1-9]\\d{0,2}(?:\\.\\d{3})*',
+                  o = new RegExp('^' + r + '(?:\\s*,\\s*' + r + ')*$'),
+                  n = /([123])\s*:/g,
+                  i = /(?:^|[\s,;])[123]\s*:/,
+                  s = /\sI(?=\s*[123]\s*[:$])/,
+                  c = /\$\s?[\d.,]*\d[\d.,]*/g,
+                  a = /^\$\s?[1-9]\d{0,2}(?:\.\d{3})*$/,
+                  l = /\d+(?:[.,]\d+)?\s?%/g,
+                  d = /^(?:100|[1-9]\d?)\s?%$/,
+                  u = /^\d{1,2}\/\d{1,2}\/\d{4} \d{1,2}:\d{2}:\d{2} (AM|PM)$/i
+               function p(e) {
+                  if ('string' != typeof e || '' === e.trim()) return !1
+                  try {
+                     const t = new URL(e.trim())
+                     return 'http:' === t.protocol || 'https:' === t.protocol
+                  } catch {
+                     return !1
+                  }
+               }
+               function f(e) {
+                  return (
+                     'string' == typeof e &&
+                     '' !== e.trim() &&
+                     (!!u.test(e.trim()) ||
+                        !Number.isNaN(new Date(e).getTime()))
+                  )
+               }
+               function m(e) {
+                  if ('string' != typeof e || '' === e.trim())
+                     return ['title is empty']
+                  const t = e.trim(),
+                     r = []
+                  if (
+                     (/[\u0000-\u001F\u007F\uFFFD]/.test(t) &&
+                        r.push('title contains control characters'),
+                     t.includes('|'))
+                  ) {
+                     const e = t.indexOf('|'),
+                        i = t.slice(0, e).trim(),
+                        s = t.slice(e + 1).trim()
+                     if (
+                        (i
+                           ? /[\p{L}\p{N}]/u.test(i) ||
+                             r.push('product name has no letters or digits')
+                           : r.push('missing product name before "|"'),
+                        o.test(s))
+                     ) {
+                        const e = [...s.matchAll(n)].map((e) => e[1])
+                        new Set(e).size !== e.length &&
+                           r.push('duplicate price identifier')
+                     } else r.push('malformed price list')
+                     return r
+                  }
+                  return (
+                     i.test(t)
+                        ? r.push('price identifiers without "|" separator')
+                        : s.test(t)
+                          ? r.push('capital "I" used as separator')
+                          : r.push(
+                               ...(function (e) {
+                                  const t = []
+                                  return (
+                                     (e.match(c) || []).forEach((e) => {
+                                        a.test(e) ||
+                                           t.push(`malformed price "${e}"`)
+                                     }),
+                                     e.replace(c, '').includes('$') &&
+                                        t.push(
+                                           'stray "$" without a valid amount',
+                                        ),
+                                     (e.match(l) || []).forEach((e) => {
+                                        d.test(e) ||
+                                           t.push(`malformed percentage "${e}"`)
+                                     }),
+                                     t
+                                  )
+                               })(t),
+                            ),
+                     r
+                  )
+               }
+               function g(t) {
+                  const r = []
+                  return (
+                     r.push(...m(t.title)),
+                     p(t.urlProduct) || r.push('invalid urlProduct'),
+                     p(t.urlImage) || r.push('invalid urlImage'),
+                     (function (t) {
+                        if ('string' != typeof t) return !1
+                        const r = t
+                           .split(',')
+                           .map((e) => e.trim().toUpperCase())
+                           .filter(Boolean)
+                        return (
+                           r.length > 0 && r.every((t) => Object.hasOwn(e, t))
+                        )
+                     })(t.category) || r.push('invalid category'),
+                     f(t.startDate) || r.push('invalid startDate'),
+                     f(t.endDate) || r.push('invalid endDate'),
+                     void 0 === t.orderSellout ||
+                        Number.isFinite(t.orderSellout) ||
+                        r.push('invalid orderSellout'),
+                     r
+                  )
+               }
+               function h(e, t) {
+                  const r = 'string' == typeof e.title ? e.title.trim() : ''
+                  return t.includes('title is empty')
+                     ? 'Título vacío.'
+                     : t.includes('title contains control characters')
+                       ? 'El título contiene caracteres no válidos.'
+                       : t.includes('capital "I" used as separator') ||
+                           (!r.includes('|') &&
+                              /\sI(?=\s*[123]\s*[:$])/.test(r))
+                         ? 'Carácter separador inválido: se encontró I en lugar de |.'
+                         : t.includes('price identifiers without "|" separator')
+                           ? 'Falta el separador | entre el nombre y los precios.'
+                           : t.includes('missing product name before "|"')
+                             ? 'Falta el nombre del producto antes de |.'
+                             : t.includes('duplicate price identifier')
+                               ? 'Identificador de precio repetido.'
+                               : t.some((e) =>
+                                      e.startsWith('malformed price list'),
+                                   )
+                                 ? (function (e) {
+                                      const t = e.indexOf('|'),
+                                         r =
+                                            -1 === t
+                                               ? ''
+                                               : e.slice(t + 1).trim()
+                                      if (!r) return 'Puntos insuficientes.'
+                                      const o = r.split(',')[0].trim()
+                                      return /^\$/.test(o)
+                                         ? 'Falta el identificador 1: en el primer precio.'
+                                         : /[123]\s*\$/.test(r)
+                                           ? 'Falta los dos puntos (:) después del identificador.'
+                                           : !/[123]\s*:/.test(r) &&
+                                               /\$/.test(r)
+                                             ? 'Falta el identificador 1: en el primer precio.'
+                                             : r
+                                                    .split(',')
+                                                    .some(
+                                                       (e) =>
+                                                          (
+                                                             e.match(
+                                                                /[123]\s*:/g,
+                                                             ) || []
+                                                          ).length > 1,
+                                                    )
+                                               ? 'Falta la coma (,) entre precios.'
+                                               : (
+                                                      r.match(
+                                                         /\$\s?[\d.,]*/g,
+                                                      ) || []
+                                                   ).some((e) => {
+                                                      const t = e
+                                                         .replace(/^\$\s?/, '')
+                                                         .replace(/[.,]+$/, '')
+                                                      return (
+                                                         !t.includes(',') &&
+                                                         !/^[1-9]\d{0,2}(?:\.\d{3})+$/.test(
+                                                            t,
+                                                         ) &&
+                                                         !/^[1-9]\d{0,2}$/.test(
+                                                            t,
+                                                         )
+                                                      )
+                                                   })
+                                                 ? 'Separadores de miles incorrectos.'
+                                                 : 'Formato de precio inválido.'
+                                   })(r)
+                                 : t.some((e) =>
+                                        e.startsWith('malformed price "'),
+                                     ) ||
+                                     t.includes(
+                                        'stray "$" without a valid amount',
+                                     )
+                                   ? 'Formato de precio inválido.'
+                                   : t.some((e) =>
+                                          e.startsWith('malformed percentage'),
+                                       )
+                                     ? 'Porcentaje inválido.'
+                                     : t.includes('invalid urlProduct')
+                                       ? 'Enlace del producto inválido.'
+                                       : t.includes('invalid urlImage')
+                                         ? 'Enlace de la imagen inválido.'
+                                         : t.includes('invalid category')
+                                           ? 'Categoría inválida.'
+                                           : t.includes('invalid startDate') ||
+                                               t.includes('invalid endDate')
+                                             ? 'Fecha inválida.'
+                                             : t.includes(
+                                                    'invalid orderSellout',
+                                                 )
+                                               ? 'Orden inválido.'
+                                               : 'Datos del producto inválidos.'
+               }
+               function y(e) {
+                  const { id: t, isProductHidden: r, ...o } = e
+                  return o
+               }
+               function E(e, t, r, o) {
+                  const n = () => {
+                     const r = new Date(e) - new Date()
+                     if (r <= 0) {
+                        ;((t.textContent = o.EXPIRADA.displayText),
+                           (t.style.backgroundColor = o.EXPIRADA.bgColor),
+                           (t.style.color = o.EXPIRADA.textColor))
+                        const e = t.closest('.card')
+                        return (
+                           e &&
+                              ((e.style.boxShadow = `inset 0 0 0 3px ${o.EXPIRADA.bgColor}`),
+                              (e.style.filter = 'grayscale(100%)')),
+                           !1
+                        )
+                     }
+                     const n = Math.floor(r / 36e5),
+                        i = Math.floor((r % 36e5) / 6e4),
+                        s = Math.floor((r % 6e4) / 1e3)
+                     return (
+                        (t.textContent = `SOLO X ${String(n).padStart(2, '0')}:${String(i).padStart(2, '0')}:${String(s).padStart(2, '0')}`),
+                        !0
+                     )
+                  }
+                  if (n()) {
+                     const e = setInterval(() => {
+                        n() || (clearInterval(r.get(t)), r.delete(t))
+                     }, 1e3)
+                     r.set(t, e)
+                  }
+               }
+               const C =
+                     document.getElementById('landing-ofertas-component') ||
+                     document,
+                  v = (e) =>
+                     C === document
+                        ? document.querySelector(e)
+                        : C.querySelector(e),
+                  b = (e) =>
+                     C === document
+                        ? document.querySelectorAll(e)
+                        : C.querySelectorAll(e),
+                  w = (e) =>
+                     C === document
+                        ? document.getElementById(e)
+                        : C.querySelector('#' + e)
+               async function _() {
+                  const r = v('.categories-container'),
+                     o = w('product-template'),
+                     n = new Map()
+                  function i(e, t) {
+                     const r = window.innerWidth,
+                        o = (function (e) {
+                           const t = window.innerWidth
+                           if (t >= 1024) return 6
+                           const r = e ? e.getBoundingClientRect().width : 0,
+                              o = r > 0 ? r : Math.min(0.95 * t, 1450)
+                           return Math.max(1, Math.floor((o + 8) / 158))
+                        })(t),
+                        n = Math.ceil(e / o),
+                        i = r >= 1500 ? 355 : r >= 1200 ? 325 : 320,
+                        s = r >= 1024 ? 11.2 : 8
+                     return Math.round(n * i + (n - 1) * s)
+                  }
+                  function s() {
+                     const e = document.createElement('img')
+                     return (
+                        e.classList.add('card__cmr-logo'),
+                        (e.src =
+                           'https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt8c6101835afaa993/69ab2fe3e361980008b92fbf/cmr_icon.png'),
+                        (e.alt = 'CMR'),
+                        e
+                     )
+                  }
+                  const c = 200
+                  !(async function () {
+                     const a = w('loader'),
+                        d = v('.categories-container')
+                     let u = !1
+                     try {
+                        const a = await fetch(
+                              'https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp',
+                           ),
+                           p = await a.json()
+                        if (!Array.isArray(p))
+                           throw new Error('Invalid data format')
+                        const f = (function (t) {
+                              const r = t
+                                    .map((e, t) => ({
+                                       ...y(e),
+                                       _idx: t,
+                                       category: e.category.toUpperCase(),
+                                    }))
+                                    .filter((t) =>
+                                       t.category
+                                          .split(',')
+                                          .map((e) => e.trim())
+                                          .some((t) => e[t]),
+                                    ),
+                                 o = { VERTODO: r }
+                              return (
+                                 r.forEach((t) => {
+                                    t.category
+                                       .split(',')
+                                       .map((e) => e.trim())
+                                       .filter((t) => t && e[t])
+                                       .forEach((e) => {
+                                          ;(o[e] || (o[e] = []), o[e].push(t))
+                                       })
+                                 }),
+                                 o
+                              )
+                           })(
+                              (function (e) {
+                                 const t = [],
+                                    r = new Date(),
+                                    o = e.filter((e) => {
+                                       if (!e || 'object' != typeof e)
+                                          return (
+                                             t.push({
+                                                orderSellout: null,
+                                                title: String(e),
+                                                reason:
+                                                   'Registro de producto inválido.',
+                                             }),
+                                             !1
+                                          )
+                                       if (e.isProductHidden) return !1
+                                       const o = g(e)
+                                       return o.length > 0
+                                          ? (t.push({
+                                               orderSellout: e.orderSellout,
+                                               title: e.title,
+                                               reason: h(e, o),
+                                            }),
+                                            !1)
+                                          : r >= new Date(e.startDate) &&
+                                               r <= new Date(e.endDate)
+                                    })
+                                 if (t.length > 0) {
+                                    const e = {}
+                                    ;(t.forEach((t, r) => {
+                                       e[r + 1] = t
+                                    }),
+                                       console.log(JSON.stringify(e, null, 2)))
+                                 }
+                                 return o
+                              })(
+                                 p.sort(
+                                    (e, t) =>
+                                       (e.orderSellout ?? 1 / 0) -
+                                       (t.orderSellout ?? 1 / 0),
+                                 ),
+                              ),
+                           ),
+                           m = f.VERTODO || []
+                        if (0 === m.length)
+                           throw new Error('No products available')
+                        ;((u = !0),
+                           d && (d.style.minHeight = i(m.length, d) + 'px'),
+                           (function (e) {
+                              r.innerHTML = ''
+                              const i = document.createDocumentFragment()
+                              ;(e.forEach((e) => {
+                                 const r = o.content.cloneNode(!0)
+                                 !(function (e, r) {
+                                    const o = (function (e) {
+                                          const t =
+                                                'string' == typeof e ? e : '',
+                                             r = t.indexOf('|')
+                                          if (-1 === r) {
+                                             const e = t.match(l) || []
+                                             if (e.length >= 2)
+                                                return {
+                                                   title: t
+                                                      .replace(l, '')
+                                                      .replace(/CMR/gi, '')
+                                                      .replace(/[\s+,-]+$/, '')
+                                                      .replace(/\s+/g, ' ')
+                                                      .trim(),
+                                                   prices: {
+                                                      cmr: null,
+                                                      offer: null,
+                                                      regular: null,
+                                                   },
+                                                   discounts: {
+                                                      primary: e[0].replace(
+                                                         /\s+/g,
+                                                         '',
+                                                      ),
+                                                      secondary: e[1].replace(
+                                                         /\s+/g,
+                                                         '',
+                                                      ),
+                                                   },
+                                                   isCMR: /CMR/i.test(t),
+                                                }
+                                             const r = t.match(
+                                                /\$\s?[\d.,]+|\d+(?:[.,]\d+)?\s?%/,
+                                             )
+                                             return r
+                                                ? {
+                                                     title: t
+                                                        .replace(r[0], '')
+                                                        .replace(/\s+/g, ' ')
+                                                        .trim(),
+                                                     prices: {
+                                                        cmr: null,
+                                                        offer: r[0].replace(
+                                                           /\s+/g,
+                                                           '',
+                                                        ),
+                                                        regular: null,
+                                                     },
+                                                  }
+                                                : {
+                                                     title: t.trim(),
+                                                     prices: {
+                                                        cmr: null,
+                                                        offer: null,
+                                                        regular: null,
+                                                     },
+                                                  }
+                                          }
+                                          const o = t.slice(0, r).trim(),
+                                             n = {
+                                                cmr: null,
+                                                offer: null,
+                                                regular: null,
+                                             },
+                                             i = t.slice(r + 1),
+                                             s =
+                                                /([123])\s*:\s*(\$?\s?[\d.,]+)/g,
+                                             c = {
+                                                1: 'cmr',
+                                                2: 'offer',
+                                                3: 'regular',
+                                             }
+                                          let a
+                                          for (; null !== (a = s.exec(i)); ) {
+                                             const e = c[a[1]],
+                                                t = a[2]
+                                                   .replace(/\s+/g, '')
+                                                   .replace(/,+$/, '')
+                                                   .trim()
+                                             e &&
+                                                !n[e] &&
+                                                (n[e] = t.startsWith('$')
+                                                   ? t
+                                                   : `$${t}`)
+                                          }
+                                          return { title: o, prices: n }
+                                       })(r.title),
+                                       n = e.querySelector('.card'),
+                                       i = e.querySelector('.card__img')
+                                    ;((i.src = r.urlImage),
+                                       (i.alt = o.title),
+                                       (i.loading = 'lazy'),
+                                       (e.querySelector('.card__link').href =
+                                          r.urlProduct),
+                                       (e.querySelector(
+                                          '.card__title',
+                                       ).textContent = o.title),
+                                       (function (e, r, o) {
+                                          const n = (r.offerState || '')
+                                             .toUpperCase()
+                                             .trim()
+                                          if (
+                                             !n.includes('SOLO X') &&
+                                             !Object.hasOwn(t, n)
+                                          )
+                                             return (
+                                                (e.style.display = 'none'),
+                                                void (
+                                                   o && (o.style.boxShadow = '')
+                                                )
+                                             )
+                                          e.style.display = 'block'
+                                          const i = t[n] || t.DEFAULT
+                                          o &&
+                                             i.bgColor &&
+                                             (o.style.boxShadow = `inset 0 0 0 3px ${i.bgColor}`)
+                                          if (n.includes('SOLO X')) {
+                                             const n =
+                                                   r.endDate &&
+                                                   new Date() >
+                                                      new Date(r.endDate),
+                                                i = n ? t.EXPIRADA : t.SOLO_X
+                                             ;((e.style.backgroundColor =
+                                                i.bgColor),
+                                                (e.style.color = i.textColor),
+                                                o &&
+                                                   (o.style.boxShadow = `inset 0 0 0 3px ${i.bgColor}`),
+                                                n
+                                                   ? (e.textContent =
+                                                        t.EXPIRADA.displayText)
+                                                   : (e.dataset.countdownEnd =
+                                                        r.endDate || ''))
+                                          } else
+                                             ((e.textContent =
+                                                i.displayText || n),
+                                                (e.style.color = i.textColor),
+                                                (e.style.backgroundColor =
+                                                   i.bgColor || ''),
+                                                (e.style.backgroundImage =
+                                                   i.bgImage || ''))
+                                       })(
+                                          e.querySelector('.card__badge'),
+                                          r,
+                                          n,
+                                       ),
+                                       (function (e, t) {
+                                          const r =
+                                             e.querySelector('.card__prices')
+                                          if (
+                                             ((r.innerHTML = ''), t.discounts)
+                                          ) {
+                                             const e =
+                                                document.createElement('div')
+                                             e.classList.add('card__price-row')
+                                             const o =
+                                                document.createElement('div')
+                                             o.classList.add('card__discounts')
+                                             const n =
+                                                document.createElement('span')
+                                             if (
+                                                (n.classList.add(
+                                                   'card__discount-main',
+                                                ),
+                                                (n.textContent =
+                                                   t.discounts.primary),
+                                                o.appendChild(n),
+                                                t.discounts.secondary)
+                                             ) {
+                                                const e =
+                                                   document.createElement(
+                                                      'span',
+                                                   )
+                                                ;(e.classList.add(
+                                                   'card__discount-plus',
+                                                ),
+                                                   (e.textContent = `- ${t.discounts.secondary}`),
+                                                   o.appendChild(e))
+                                             }
+                                             return (
+                                                e.appendChild(o),
+                                                t.isCMR && e.appendChild(s()),
+                                                void r.appendChild(e)
+                                             )
+                                          }
+                                          if (t.prices.cmr) {
+                                             const e =
+                                                document.createElement('div')
+                                             e.classList.add('card__price-row')
+                                             const o =
+                                                document.createElement('p')
+                                             ;(o.classList.add(
+                                                'card__price',
+                                                'card__price--cmr',
+                                             ),
+                                                (o.textContent = t.prices.cmr),
+                                                e.appendChild(o),
+                                                e.appendChild(s()),
+                                                r.appendChild(e))
+                                          }
+                                          if (t.prices.offer) {
+                                             const e =
+                                                document.createElement('p')
+                                             ;(e.classList.add(
+                                                'card__price',
+                                                'card__price--offer',
+                                             ),
+                                                (e.textContent =
+                                                   t.prices.offer),
+                                                r.appendChild(e))
+                                          }
+                                          if (t.prices.regular) {
+                                             const e =
+                                                document.createElement('p')
+                                             ;(e.classList.add(
+                                                'card__price',
+                                                'card__price--regular',
+                                             ),
+                                                (e.textContent =
+                                                   t.prices.regular),
+                                                r.appendChild(e))
+                                          }
+                                          const o = [
+                                             'card__price--primary',
+                                             'card__price--secondary',
+                                             'card__price--tertiary',
+                                          ]
+                                          r.querySelectorAll(
+                                             '.card__price',
+                                          ).forEach((e, t) => {
+                                             o[t] && e.classList.add(o[t])
+                                          })
+                                       })(e, o))
+                                 })(r, e)
+                                 const n = r.querySelector('.card')
+                                 ;(n && (n.dataset.idx = e._idx),
+                                    i.appendChild(r))
+                              }),
+                                 r.appendChild(i),
+                                 r
+                                    .querySelectorAll(
+                                       '.card__badge[data-countdown-end]',
+                                    )
+                                    .forEach((e) => {
+                                       E(e.dataset.countdownEnd, e, n, t)
+                                    }))
+                           })(m),
+                           (function (e) {
+                              const o = b('.category-menu__img'),
+                                 i = (i) => {
+                                    const s = i.dataset.category || 'all',
+                                       a =
+                                          'all' === s
+                                             ? 'VERTODO'
+                                             : s.toUpperCase()
+                                    ;(o.forEach((e) =>
+                                       e.classList.remove(
+                                          'category-menu__img--selected',
+                                       ),
+                                    ),
+                                       i.classList.add(
+                                          'category-menu__img--selected',
+                                       ),
+                                       (function (e, o) {
+                                          ;(n.forEach((e) => clearInterval(e)),
+                                             n.clear(),
+                                             r
+                                                .querySelectorAll('.card')
+                                                .forEach((e) => {
+                                                   e.style.display = 'none'
+                                                }))
+                                          const i = o[e] || []
+                                          i.forEach((e) => {
+                                             const o = r.querySelector(
+                                                `.card[data-idx="${e._idx}"]`,
+                                             )
+                                             if (o) {
+                                                o.style.display = ''
+                                                const e = o.querySelector(
+                                                   '.card__badge[data-countdown-end]',
+                                                )
+                                                e &&
+                                                   E(
+                                                      e.dataset.countdownEnd,
+                                                      e,
+                                                      n,
+                                                      t,
+                                                   )
+                                             }
+                                          })
+                                       })(a, e),
+                                       (function () {
+                                          const e =
+                                             'function' ==
+                                                typeof window.matchMedia &&
+                                             window.matchMedia(
+                                                '(min-width: 1024px)',
+                                             ).matches
+                                          window.scrollTo({
+                                             top: e ? c : 0,
+                                             behavior: 'auto',
+                                          })
+                                       })())
+                                 }
+                              o.forEach((e) => {
+                                 ;(e.addEventListener('click', () => i(e)),
+                                    e.addEventListener('keydown', (t) => {
+                                       ;('Enter' !== t.key && ' ' !== t.key) ||
+                                          (t.preventDefault(), i(e))
+                                    }))
+                              })
+                           })(f))
+                     } catch (e) {
+                        console.error('System error:', e)
+                     } finally {
+                        if ((a && a.remove(), u && d)) {
+                           const e = d.getBoundingClientRect().height
+                           e > 0 && (d.style.minHeight = Math.round(e) + 'px')
+                        }
+                        ;(u ||
+                           (function () {
+                              const e = w('catalogFallback')
+                              e && (e.hidden = !1)
+                              const t = v('.seo')
+                              t && (t.style.display = 'none')
+                              const r = v('.nav')
+                              r && (r.style.display = 'none')
+                           })(),
+                           b('.isHiddenBeforeLoader').forEach((e) => {
+                              e.classList.remove('isHiddenBeforeLoader')
+                           }),
+                           document.dispatchEvent(
+                              new CustomEvent('productsReady'),
+                           ),
+                           d &&
+                              requestAnimationFrame(() => {
+                                 d.style.minHeight = ''
+                              }))
+                     }
+                  })()
+               }
+               function x() {
+                  ;(_(),
+                     (function () {
+                        const e = v('.nav')
+                        if (!e) return
+                        const t = document.querySelector('#scrollable-content')
+                        if (!t) return
+                        let r = null
+                        const o = () => {
+                              r = null
+                              const o = t.getBoundingClientRect().bottom
+                              e.style.setProperty(
+                                 '--falabella-header-offset',
+                                 `${Math.max(0, Math.round(o))}px`,
+                              )
+                           },
+                           n = () => {
+                              null === r &&
+                                 (r = window.requestAnimationFrame(o))
+                           }
+                        ;(o(),
+                           window.addEventListener('scroll', n, {
+                              passive: !0,
+                           }),
+                           window.addEventListener('resize', n),
+                           'function' == typeof ResizeObserver &&
+                              new ResizeObserver(n).observe(t))
+                     })(),
+                     (function () {
+                        const e = v('.seo__toggle-btn'),
+                           t = w('seoContent')
+                        e &&
+                           t &&
+                           e.addEventListener('click', () => {
+                              const r =
+                                 'none' === t.style.display ||
+                                 '' === t.style.display
+                              ;((t.style.display = r ? 'block' : 'none'),
+                                 (e.textContent = r ? 'Ver menos' : 'Ver más'))
+                           })
+                     })(),
+                     (function () {
+                        const e = w('backToTop')
+                        if (!e) return
+                        const t = () => {
+                           e.classList.toggle(
+                              'is-visible',
+                              window.scrollY > 300,
+                           )
+                        }
+                        ;(window.addEventListener('scroll', t, { passive: !0 }),
+                           e.addEventListener('click', () => {
+                              window.scrollTo({ top: 0, behavior: 'smooth' })
+                           }),
+                           t())
+                     })())
+               }
+               'loading' === document.readyState
+                  ? document.addEventListener('DOMContentLoaded', x)
+                  : x()
+            })()
+         </script>
+      </div>
+   </body>
+</html>

@@ -13,15 +13,12 @@
 
    const CATEGORY_LABELS = {
       VERTODO: 'Ver Todo',
-      MADRES: 'Regalos para mamá',
-      PADRES: 'Regalos para papá',
-      MUNDIAL: 'Vive el fútbol',
-      TECNOLOGIA: 'Tecnología',
-      MUJER: 'Mujer',
+      TECNO: 'Tecno',
+      BELLEZA: 'Belleza',
       HOMBRE: 'Hombre',
-      DEPORTES: 'Deportes',
-      NINOS: 'Niños',
+      MUJER: 'Mujer',
       HOGAR: 'Hogar',
+      JUGUETES: 'Juguetes',
    }
 
    // Badge styles keyed by the product's offerState. SOLO_X is special-cased:

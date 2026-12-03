@@ -118,18 +118,21 @@ function toNumber(value) {
 }
 
 function main() {
-  const file = process.argv[2]
-  if (!file) {
-    console.error('Uso: node tools/excel-to-json.js <archivo.xlsx>')
-    process.exit(1)
-  }
+  // Default staging file so `npm run excel-to-json` works with no arguments.
+  // An explicit path still wins: `npm run excel-to-json -- ./otro.xlsx`.
+  const file = process.argv[2] || path.join(__dirname, '..', 'staging', 'ofertas.xlsx')
   if (!fs.existsSync(file)) {
     console.error(`El archivo no existe: ${file}`)
+    console.error('Uso: node tools/excel-to-json.js [archivo.xlsx]')
     process.exit(1)
   }
 
   const { categories, states } = loadContract()
-  const validCategories = new Set(Object.keys(categories))
+  // VERTODO is the internal "show all" bucket used by the landing, not a
+  // category that can be assigned in the Excel.
+  const validCategories = new Set(
+    Object.keys(categories).filter((category) => category !== 'VERTODO'),
+  )
   const validStates = new Set(Object.keys(states))
 
   const wb = XLSX.readFile(file, { cellDates: false })
@@ -169,6 +172,14 @@ function main() {
       return ''
     }
 
+    // Excel can keep startDate prefilled (or formatted) far below the real
+    // data. A row is only a product when it has at least one of these fields;
+    // otherwise it is a trailing empty row and must be ignored.
+    const hasProductData = ['title', 'urlProduct', 'urlImage', 'category'].some(
+      (field) => String(valueOf(field) ?? '').trim() !== '',
+    )
+    if (!hasProductData) return
+
     const title = String(valueOf('title') ?? '').trim()
     const urlProduct = String(valueOf('urlProduct') ?? '').trim()
     const urlImage = String(valueOf('urlImage') ?? '').trim()
@@ -189,7 +200,7 @@ function main() {
     categoryRaw.split(',').map((c) => c.trim().toUpperCase()).filter(Boolean).forEach((cat) => {
       if (!validCategories.has(cat)) {
         errors.push(
-          `Fila ${excelRow} — campo "category": "${cat}" no es una categoría válida. Válidas: ${Object.keys(categories).join(', ')}.`,
+          `Fila ${excelRow} — campo "category": "${cat}" no es una categoría válida. Válidas: ${[...validCategories].join(', ')}.`,
         )
       }
     })

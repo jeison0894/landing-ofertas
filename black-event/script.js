@@ -3,7 +3,14 @@
 
    // Standalone script: CSS is static (./style.css), no runtime CSS loading.
    // Black Event replica: the local catalog is the only data source.
-   const PRODUCTS_DATA_URL = './data.json'
+   const PRODUCTS_DATA_URL = 'https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp'
+   //const PRODUCTS_DATA_URL = './data.json'
+
+   // Builds that embed the catalog inline (Back_Urgency.html) expose the whole
+   // product list on window instead of relying on a network request.
+   const EMBEDDED_PRODUCTS = Array.isArray(window.__LANDING_PRODUCTS__)
+      ? window.__LANDING_PRODUCTS__
+      : null
 
    const CATEGORY_LABELS = {
       VERTODO: 'Ver Todo',
@@ -70,19 +77,286 @@
       },
    }
 
-   // Black Event replica: date windows are ignored so the local test catalog
-   // always renders; only hidden products and missing fields are dropped.
-   function filterAvailableProducts(products) {
-      const REQUIRED_FIELDS = ['title', 'urlProduct', 'urlImage']
+   // ------------------------------------------------------------------
+   // Strict product validation
+   //
+   // A product is rendered only when every rule below passes. Nothing is
+   // auto-corrected: a malformed record is dropped as a whole so the landing
+   // never shows partial or misleading information.
+   // ------------------------------------------------------------------
 
-      return products.filter((product) => {
-         const hasRequiredFields = REQUIRED_FIELDS.every((field) => {
-            const value = product[field]
-            return value && typeof value === 'string' && value.trim() !== ''
-         })
+   // Price grammar: "<tier>:<$amount>[, <tier>:<$amount>...]". Amounts use the
+   // Colombian dot format ($1.499.900, groups of three); amounts below 1.000
+   // take no separator ($990). Comma decimals, ungrouped digits and shorter or
+   // longer groups are invalid.
+   const PRICE_AMOUNT_SOURCE = '\\$\\s?[1-9]\\d{0,2}(?:\\.\\d{3})*'
+   const PRICE_ENTRY_SOURCE = '[123]\\s*:\\s*' + PRICE_AMOUNT_SOURCE
+   const PRICE_LIST_REGEX = new RegExp(
+      '^' + PRICE_ENTRY_SOURCE + '(?:\\s*,\\s*' + PRICE_ENTRY_SOURCE + ')*$',
+   )
+   const PRICE_ID_REGEX = /([123])\s*:/g
+   const TIER_WITHOUT_PIPE_REGEX = /(?:^|[\s,;])[123]\s*:/
+   const CAPITAL_I_SEPARATOR_REGEX = /\sI(?=\s*[123]\s*[:$])/
+   const LEGACY_AMOUNT_TOKEN_REGEX = /\$\s?[\d.,]*\d[\d.,]*/g
+   const LEGACY_AMOUNT_REGEX = /^\$\s?[1-9]\d{0,2}(?:\.\d{3})*$/
+   const PERCENTAGE_TOKEN_REGEX = /\d+(?:[.,]\d+)?\s?%/g
+   const PERCENTAGE_REGEX = /^(?:100|[1-9]\d?)\s?%$/
+   const DATE_CONTRACT_REGEX =
+      /^\d{1,2}\/\d{1,2}\/\d{4} \d{1,2}:\d{2}:\d{2} (AM|PM)$/i
 
-         return !product.isProductHidden && hasRequiredFields
+   function isValidHttpUrl(value) {
+      if (typeof value !== 'string' || value.trim() === '') return false
+      try {
+         const url = new URL(value.trim())
+         return url.protocol === 'http:' || url.protocol === 'https:'
+      } catch {
+         return false
+      }
+   }
+
+   function isValidDateValue(value) {
+      if (typeof value !== 'string' || value.trim() === '') return false
+      if (DATE_CONTRACT_REGEX.test(value.trim())) return true
+      // Tolerate other absolute formats as long as the browser can parse them.
+      return !Number.isNaN(new Date(value).getTime())
+   }
+
+   function isValidCategory(value) {
+      if (typeof value !== 'string') return false
+      const categories = value
+         .split(',')
+         .map((category) => category.trim().toUpperCase())
+         .filter(Boolean)
+      return (
+         categories.length > 0 &&
+         categories.every((category) => Object.hasOwn(CATEGORY_LABELS, category))
+      )
+   }
+
+   // Legacy titles (no price block) may still carry a single price or a
+   // percentage. Those tokens get the same numeric formatting rules.
+   function validateLegacyTitle(title) {
+      const issues = []
+
+      const amounts = title.match(LEGACY_AMOUNT_TOKEN_REGEX) || []
+      amounts.forEach((amount) => {
+         if (!LEGACY_AMOUNT_REGEX.test(amount))
+            issues.push(`malformed price "${amount}"`)
       })
+
+      if (title.replace(LEGACY_AMOUNT_TOKEN_REGEX, '').includes('$'))
+         issues.push('stray "$" without a valid amount')
+
+      const percentages = title.match(PERCENTAGE_TOKEN_REGEX) || []
+      percentages.forEach((percentage) => {
+         if (!PERCENTAGE_REGEX.test(percentage))
+            issues.push(`malformed percentage "${percentage}"`)
+      })
+
+      return issues
+   }
+
+   function validateTitle(rawTitle) {
+      if (typeof rawTitle !== 'string' || rawTitle.trim() === '')
+         return ['title is empty']
+
+      const title = rawTitle.trim()
+      const issues = []
+
+      if (/[\u0000-\u001F\u007F\uFFFD]/.test(title))
+         issues.push('title contains control characters')
+
+      if (title.includes('|')) {
+         const separatorIndex = title.indexOf('|')
+         const name = title.slice(0, separatorIndex).trim()
+         const priceBlock = title.slice(separatorIndex + 1).trim()
+
+         if (!name) issues.push('missing product name before "|"')
+         else if (!/[\p{L}\p{N}]/u.test(name))
+            issues.push('product name has no letters or digits')
+
+         if (!PRICE_LIST_REGEX.test(priceBlock)) {
+            issues.push('malformed price list')
+         } else {
+            const ids = [...priceBlock.matchAll(PRICE_ID_REGEX)].map((m) => m[1])
+            if (new Set(ids).size !== ids.length)
+               issues.push('duplicate price identifier')
+         }
+
+         return issues
+      }
+
+      // No pipe: a price block here means the "|" separator is wrong. An
+      // uppercase "I" (U+0049) is the usual corruption; it is never rewritten.
+      if (TIER_WITHOUT_PIPE_REGEX.test(title)) {
+         issues.push('price identifiers without "|" separator')
+      } else if (CAPITAL_I_SEPARATOR_REGEX.test(title)) {
+         issues.push('capital "I" used as separator')
+      } else {
+         issues.push(...validateLegacyTitle(title))
+      }
+
+      return issues
+   }
+
+   function validateProduct(product) {
+      const issues = []
+
+      issues.push(...validateTitle(product.title))
+
+      if (!isValidHttpUrl(product.urlProduct)) issues.push('invalid urlProduct')
+      if (!isValidHttpUrl(product.urlImage)) issues.push('invalid urlImage')
+      if (!isValidCategory(product.category)) issues.push('invalid category')
+      if (!isValidDateValue(product.startDate)) issues.push('invalid startDate')
+      if (!isValidDateValue(product.endDate)) issues.push('invalid endDate')
+
+      if (
+         product.orderSellout !== undefined &&
+         !Number.isFinite(product.orderSellout)
+      )
+         issues.push('invalid orderSellout')
+
+      return issues
+   }
+
+   // Translates the technical issues into one short, user-friendly sentence.
+   function describePriceBlockReason(title) {
+      const separatorIndex = title.indexOf('|')
+      const priceBlock =
+         separatorIndex === -1 ? '' : title.slice(separatorIndex + 1).trim()
+
+      if (!priceBlock) return 'Puntos insuficientes.'
+
+      // A price without its identifier at the very start of the block.
+      const firstEntry = priceBlock.split(',')[0].trim()
+      if (/^\$/.test(firstEntry))
+         return 'Falta el identificador 1: en el primer precio.'
+
+      // Identifier present but the colon is missing ("2$749.900").
+      if (/[123]\s*\$/.test(priceBlock))
+         return 'Falta los dos puntos (:) después del identificador.'
+
+      // Amounts exist but none is attached to an identifier.
+      if (!/[123]\s*:/.test(priceBlock) && /\$/.test(priceBlock))
+         return 'Falta el identificador 1: en el primer precio.'
+
+      // Two tiers inside the same comma-separated segment.
+      const hasMissingComma = priceBlock
+         .split(',')
+         .some((segment) => (segment.match(/[123]\s*:/g) || []).length > 1)
+      if (hasMissingComma) return 'Falta la coma (,) entre precios.'
+
+      const amounts = priceBlock.match(/\$\s?[\d.,]*/g) || []
+      const hasBadGrouping = amounts.some((amount) => {
+         const normalized = amount
+            .replace(/^\$\s?/, '')
+            .replace(/[.,]+$/, '')
+         if (normalized.includes(',')) return false
+         return (
+            !/^[1-9]\d{0,2}(?:\.\d{3})+$/.test(normalized) &&
+            !/^[1-9]\d{0,2}$/.test(normalized)
+         )
+      })
+
+      if (hasBadGrouping) return 'Separadores de miles incorrectos.'
+
+      return 'Formato de precio inválido.'
+   }
+
+   function getInvalidReason(product, issues) {
+      const title = typeof product.title === 'string' ? product.title.trim() : ''
+
+      if (issues.includes('title is empty')) return 'Título vacío.'
+      if (issues.includes('title contains control characters'))
+         return 'El título contiene caracteres no válidos.'
+
+      if (
+         issues.includes('capital "I" used as separator') ||
+         (!title.includes('|') && /\sI(?=\s*[123]\s*[:$])/.test(title))
+      )
+         return 'Carácter separador inválido: se encontró I en lugar de |.'
+
+      if (issues.includes('price identifiers without "|" separator'))
+         return 'Falta el separador | entre el nombre y los precios.'
+
+      if (issues.includes('missing product name before "|"'))
+         return 'Falta el nombre del producto antes de |.'
+
+      if (issues.includes('duplicate price identifier'))
+         return 'Identificador de precio repetido.'
+
+      if (issues.some((issue) => issue.startsWith('malformed price list')))
+         return describePriceBlockReason(title)
+
+      if (
+         issues.some((issue) => issue.startsWith('malformed price "')) ||
+         issues.includes('stray "$" without a valid amount')
+      )
+         return 'Formato de precio inválido.'
+
+      if (issues.some((issue) => issue.startsWith('malformed percentage')))
+         return 'Porcentaje inválido.'
+
+      if (issues.includes('invalid urlProduct'))
+         return 'Enlace del producto inválido.'
+      if (issues.includes('invalid urlImage'))
+         return 'Enlace de la imagen inválido.'
+      if (issues.includes('invalid category')) return 'Categoría inválida.'
+      if (
+         issues.includes('invalid startDate') ||
+         issues.includes('invalid endDate')
+      )
+         return 'Fecha inválida.'
+      if (issues.includes('invalid orderSellout')) return 'Orden inválido.'
+
+      return 'Datos del producto inválidos.'
+   }
+
+   // Hidden or invalid records are dropped as a whole before rendering, and so
+   // are products whose date window is not currently active.
+   function filterAvailableProducts(products) {
+      const invalidProducts = []
+      const now = new Date()
+
+      const validProducts = products.filter((product) => {
+         if (!product || typeof product !== 'object') {
+            invalidProducts.push({
+               orderSellout: null,
+               title: String(product),
+               reason: 'Registro de producto inválido.',
+            })
+            return false
+         }
+
+         if (product.isProductHidden) return false
+
+         const issues = validateProduct(product)
+         if (issues.length > 0) {
+            invalidProducts.push({
+               orderSellout: product.orderSellout,
+               title: product.title,
+               reason: getInvalidReason(product, issues),
+            })
+            return false
+         }
+
+         // Expired or not-yet-started offers are not errors: they are simply
+         // not part of the landing at this moment.
+         return (
+            now >= new Date(product.startDate) &&
+            now <= new Date(product.endDate)
+         )
+      })
+
+      if (invalidProducts.length > 0) {
+         const report = {}
+         invalidProducts.forEach((product, index) => {
+            report[index + 1] = product
+         })
+         console.log(JSON.stringify(report, null, 2))
+      }
+
+      return validProducts
    }
 
    function sanitizeProduct(product) {
@@ -98,6 +372,28 @@
 
       // Legacy fallback: no pipe, extract the first price or percentage.
       if (separatorIndex === -1) {
+         const percentages = source.match(PERCENTAGE_TOKEN_REGEX) || []
+
+         // Two percentages (e.g. "20%- 10% CMR") render as a combined discount
+         // line: regular percentage + green CMR percentage, with the CMR logo
+         // at the far end of the card.
+         if (percentages.length >= 2) {
+            return {
+               title: source
+                  .replace(PERCENTAGE_TOKEN_REGEX, '')
+                  .replace(/CMR/gi, '')
+                  .replace(/[\s+,-]+$/, '')
+                  .replace(/\s+/g, ' ')
+                  .trim(),
+               prices: { cmr: null, offer: null, regular: null },
+               discounts: {
+                  primary: percentages[0].replace(/\s+/g, ''),
+                  secondary: percentages[1].replace(/\s+/g, ''),
+               },
+               isCMR: /CMR/i.test(source),
+            }
+         }
+
          const match = source.match(/\$\s?[\d.,]+|\d+(?:[.,]\d+)?\s?%/)
 
          if (!match) {
@@ -214,6 +510,41 @@
       }
    }
 
+   // Falabella's main header is sticky as well. Measure how much of the
+   // viewport it occupies so this landing's menu sticks right below it, like a
+   // second header row, instead of underneath it.
+   function setupStickyMenuOffset() {
+      const nav = $('.nav')
+      if (!nav) return
+
+      const hostHeader = document.querySelector('#scrollable-content')
+      if (!hostHeader) return
+
+      let frame = null
+
+      const updateOffset = () => {
+         frame = null
+         const headerBottom = hostHeader.getBoundingClientRect().bottom
+         nav.style.setProperty(
+            '--falabella-header-offset',
+            `${Math.max(0, Math.round(headerBottom))}px`,
+         )
+      }
+
+      const scheduleUpdate = () => {
+         if (frame !== null) return
+         frame = window.requestAnimationFrame(updateOffset)
+      }
+
+      updateOffset()
+      window.addEventListener('scroll', scheduleUpdate, { passive: true })
+      window.addEventListener('resize', scheduleUpdate)
+
+      if (typeof ResizeObserver === 'function') {
+         new ResizeObserver(scheduleUpdate).observe(hostHeader)
+      }
+   }
+
    function setupBackToTop() {
       const button = byId('backToTop')
       if (!button) return
@@ -270,8 +601,14 @@
          try {
             // The catalog lives on a different origin, so the host must allow
             // cross-origin requests (CORS) to this endpoint for the fetch to work.
-            const response = await fetch(PRODUCTS_DATA_URL)
-            const rawData = await response.json()
+            // When the build inlines the catalog, no request is made.
+            let rawData
+            if (EMBEDDED_PRODUCTS) {
+               rawData = EMBEDDED_PRODUCTS
+            } else {
+               const response = await fetch(PRODUCTS_DATA_URL)
+               rawData = await response.json()
+            }
 
             if (!Array.isArray(rawData)) throw new Error('Invalid data format')
 
@@ -308,7 +645,7 @@
          } catch (error) {
             console.error('System error:', error)
          } finally {
-            loader.style.display = 'none'
+            if (loader) loader.remove()
             // Pin the exact rendered height before flipping visibility so the
             // reveal causes no geometry change even if the estimate was imprecise.
             if (catalogLoaded && catalogContainer) {
@@ -510,10 +847,48 @@
          }
       }
 
+      function createCmrLogo() {
+         const cmrLogo = document.createElement('img')
+         cmrLogo.classList.add('card__cmr-logo')
+         cmrLogo.src =
+            'https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt8c6101835afaa993/69ab2fe3e361980008b92fbf/cmr_icon.png'
+         cmrLogo.alt = 'CMR'
+         return cmrLogo
+      }
+
       // Each tier is rendered only when present; missing keys leave no node.
       function applyPricing(clone, data) {
          const pricesContainer = clone.querySelector('.card__prices')
          pricesContainer.innerHTML = ''
+
+         // Combined discount line: regular percentage first, CMR percentage in
+         // green, and the CMR logo pinned to the far end of the card.
+         if (data.discounts) {
+            const discountsRow = document.createElement('div')
+            discountsRow.classList.add('card__price-row')
+
+            const discounts = document.createElement('div')
+            discounts.classList.add('card__discounts')
+
+            const mainDiscount = document.createElement('span')
+            mainDiscount.classList.add('card__discount-main')
+            mainDiscount.textContent = data.discounts.primary
+            discounts.appendChild(mainDiscount)
+
+            if (data.discounts.secondary) {
+               const plusDiscount = document.createElement('span')
+               plusDiscount.classList.add('card__discount-plus')
+               plusDiscount.textContent = `- ${data.discounts.secondary}`
+               discounts.appendChild(plusDiscount)
+            }
+
+            discountsRow.appendChild(discounts)
+
+            if (data.isCMR) discountsRow.appendChild(createCmrLogo())
+
+            pricesContainer.appendChild(discountsRow)
+            return
+         }
 
          if (data.prices.cmr) {
             const cmrRow = document.createElement('div')
@@ -524,12 +899,7 @@
             cmrPrice.textContent = data.prices.cmr
             cmrRow.appendChild(cmrPrice)
 
-            const cmrLogo = document.createElement('img')
-            cmrLogo.classList.add('card__cmr-logo')
-            cmrLogo.src =
-               'https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt8c6101835afaa993/69ab2fe3e361980008b92fbf/cmr_icon.png'
-            cmrLogo.alt = 'CMR'
-            cmrRow.appendChild(cmrLogo)
+            cmrRow.appendChild(createCmrLogo())
 
             pricesContainer.appendChild(cmrRow)
          }
@@ -547,6 +917,36 @@
             regularPrice.textContent = data.prices.regular
             pricesContainer.appendChild(regularPrice)
          }
+
+         // Font size follows the rendered position, not the price tier: the
+         // first price is the base size, then intermediate and smallest.
+         const sizeClasses = [
+            'card__price--primary',
+            'card__price--secondary',
+            'card__price--tertiary',
+         ]
+         pricesContainer
+            .querySelectorAll('.card__price')
+            .forEach((priceEl, index) => {
+               if (sizeClasses[index]) priceEl.classList.add(sizeClasses[index])
+            })
+      }
+
+      // Desktop: go to the top of the landing plus a fixed offset so the menu
+      // and the filtered grid are not hidden right at the viewport edge.
+      // Mobile keeps the original jump to the absolute top.
+      const DESKTOP_SCROLL_OFFSET = 200
+
+      function scrollToCategoryMenu() {
+         const isDesktop =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(min-width: 1024px)').matches
+
+         // Instant jump: the category change should not animate.
+         window.scrollTo({
+            top: isDesktop ? DESKTOP_SCROLL_OFFSET : 0,
+            behavior: 'auto',
+         })
       }
 
       // NAVIGATION
@@ -566,7 +966,7 @@
             image.classList.add('category-menu__img--selected')
 
             filterByCategory(filterKey, productMap)
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            scrollToCategoryMenu()
          }
 
          menuImages.forEach((image) => {
@@ -585,6 +985,7 @@
 
    function run() {
       init()
+      setupStickyMenuOffset()
       setupSeoToggle()
       setupBackToTop()
    }

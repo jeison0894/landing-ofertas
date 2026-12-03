@@ -7,7 +7,7 @@
    </head>
    <body>
       <div id="landing-ofertas-component">
-         <link rel="stylesheet" href="./style.css" />
+         <link rel="stylesheet" href="https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/bltbfbb003a6e83da28/6afbaefa612ac0155b90917a/style.css" />
          <style>
             #landing-ofertas-component .category-menu__img {
                height: 48px;
@@ -38,7 +38,7 @@
                }
             })()
          </script>
-         <picture>
+       <!--   <picture>
             <source
                media="(min-width: 768px)"
                srcset="
@@ -51,21 +51,36 @@
                loading="eager"
                fetchpriority="high"
                decoding="async" />
-         </picture>
-         <!-- <picture>
+         </picture> -->
+          <picture class="isHiddenBeforeLoader">
             <source
                media="(min-width: 768px)"
                srcset="
-                  https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltc7e4f55649694265/6aee03a57111f52a712f8556/Header_landing_ofertas_Madrugon_desk.jpg
+          https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt41e2e6a6c96b73e3/6b105b2680e541348047ccaa/CrossBanner_home_black_cupon2_desk_–_1.jpg
                " />
             <img
                class="banner"
-               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt7d8393a1e8ea6d6d/6aee03a4d194d63b69d445a4/Header_landing_ofertas_Madrugon_mob.jpg"
+               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5239bc40fcf26bd7/6b105b26456a431e49136d5c/CrossBanner_home_black_cupon2_MOB_–_1.jpg"
+               alt="Cupones Black Falabella"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async" />
+         </picture>
+
+          <picture class="isHiddenBeforeLoader">
+            <source
+               media="(min-width: 768px)"
+               srcset="
+          https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt3915b299562ddafa/6afcab204780233e58c83462/Header_landing_ofertas_blackfriday_desk.jpg
+               " />
+            <img
+               class="banner"
+               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74291cc1f586e656/6afcab20eaf5cf3e6a12f33e/Header_landing_ofertas_blackfriday_mob.jpg"
                alt="Landing Ofertas Promociones Falabella 2026"
                loading="eager"
                fetchpriority="high"
                decoding="async" />
-         </picture> -->
+         </picture>
 
          <div class="loader" id="loader">
             <div class="loader__spinner"></div>
@@ -73,53 +88,62 @@
 
          <div class="main-container">
             <!-- <nav class="nav u-max-width"></nav> -->
-            <nav class="nav u-max-width" aria-label="Categorías de productos">
+            <nav
+               class="nav u-max-width isHiddenBeforeLoader"
+               aria-label="Categorías de productos">
+               <a
+                  class="category-menu__cta"
+                  href="https://www.falabella.com.co/falabella-co/page/cuponera"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Cupones aquí</a
+               >
                <img
                   class="category-menu__img category-menu__img--selected"
                   data-category="all"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt398bd5ae88cf6d79/6aede9f4752ef53e05d99e9d/Buttonbanner1-Vertodo.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt917bc8e1901e3dff/6afc570f766ec7506d52845c/Buttonbanner1-ofertas-desk.jpg"
                   alt="Ver todo"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Tecno"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt4e22480a40974ed0/6aede9f4a9851d0ff90bd458/Buttonbanner2-Tecno.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb3b2abb858269eee/6afc570f671008873ecf1eb1/Buttonbanner2-tecnologia-desk.jpg"
                   alt="Tecno"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Belleza"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb1085b2feecf87d5/6aede9f41a6f6e5a4853d9a0/Buttonbanner3-Belleza.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt361bd6b68d0b01de/6afc570f4a4ae3634ef9753e/Buttonbanner7-belleza-desk.jpg"
                   alt="Belleza"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Hombre"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltd419e950a2e665be/6aede9f4568c2e7c3e57029c/Buttonbanner4-Hombre.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5296ac41db36eded/6afc570f77abc48249d3a547/Buttonbanner4-hombre-desk.jpg"
                   alt="Hombre"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Mujer"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltf9c29ae4e9ec08c7/6aede9f4031800c945e5754f/Buttonbanner5-Mujer.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt94565827ceba8044/6afc570e84d6835e6b38c07d/Buttonbanner3-mujer-desk.jpg"
                   alt="Mujer"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Hogar"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltba7a23d3c32da3b7/6aede9f4b05ce7d7d916fcff/Buttonbanner6-Hogar.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb6e4e5cd973c7669/6afc570f41bf97ab468a362a/Buttonbanner8-hogar-desk.jpg"
                   alt="Hogar"
                   role="button"
                   tabindex="0" />
                <img
                   class="category-menu__img"
                   data-category="Juguetes"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5485e91c98a9e728/6aede9f4568c2e1bf1570298/Buttonbanner7-Juguetes.jpg"
+                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt97fb3391419c74d2/6afc570edeedcd3aa76ee2d2/Buttonbanner5-juguetes-desk.jpg"
                   alt="Juguetes"
                   role="button"
                   tabindex="0" />
