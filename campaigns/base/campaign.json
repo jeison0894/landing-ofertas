@@ -1,0 +1,24 @@
+{
+  "id": "base",
+  "name": "Normal",
+  "dataUrl": "https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp",
+  "menu": {
+    "mode": "text",
+    "items": [
+      { "key": "VERTODO", "label": "Ver Todo" },
+      { "key": "TECNO", "label": "Tecno" },
+      { "key": "BELLEZA", "label": "Belleza" },
+      { "key": "HOMBRE", "label": "Hombre" },
+      { "key": "MUJER", "label": "Mujer" },
+      { "key": "HOGAR", "label": "Hogar" },
+      { "key": "JUGUETES", "label": "Juguetes" }
+    ]
+  },
+  "banners": [
+    {
+      "desktop": "https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt3bf3393f4b8c6027/6a112eaa2e3d2d9b37636a94/Cross-Lo-ultimo-llega-primero-dk.webp?auto=webp&quality=70&width=90p",
+      "mobile": "https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt4f9554165cdd1022/6a10de1aa4462d78604703a9/crossbanner-Lo-ultimo-llega-primero-mb.webp?auto=webp&quality=70&width=90p",
+      "alt": "Landing Ofertas Promociones Falabella 2026"
+    }
+  ]
+}

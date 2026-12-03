@@ -1,0 +1,6 @@
+/* Black Event only: the dark page background is a once-a-year exception.
+   The default for every other campaign (and the normal view) is the light
+   gray declared in src/style.css. */
+#landing-ofertas-component {
+   --landing-bg: #161616;
+}

@@ -1,3 +1,4 @@
 node_modules/
 staging/
+dist/
 .DS_Store

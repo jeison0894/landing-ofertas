@@ -69,6 +69,10 @@ body {
 #landing-ofertas-component {
    line-height: 1.15;
    -webkit-text-size-adjust: 100%;
+   /* Default page background for the normal view and every campaign.
+      The Black event is the only exception and overrides this variable in
+      campaigns/black/overrides.css. */
+   --landing-bg: #f5f5f5;
 }
 #landing-ofertas-component h3 {
    margin: 0;
@@ -235,7 +239,7 @@ body {
    scroll-snap-type: x mandatory;
    margin-top: 0.5rem !important;
 }
-#landing-ofertas-component .nav-item {
+#landing-ofertas-component .nav--text .nav-item {
    font-size: 14px;
    color: #202020;
    border: 1px solid #e7e7e7;
@@ -246,13 +250,19 @@ body {
    transition: 0.5s;
    white-space: nowrap;
 }
-#landing-ofertas-component .nav-item--selected {
+#landing-ofertas-component .nav--text .nav-item--selected {
    background-color: #202020;
    color: #fff;
 }
+/* Text menu keeps its own vertical breathing room. The image menu sets its
+   padding separately and does not rely on the shared .nav spacing. */
+#landing-ofertas-component .nav--text {
+   padding-top: 0.75rem;
+   padding-bottom: 0.75rem;
+}
 #landing-ofertas-component .categories-wrapper {
    width: 100%;
-   background-color: #f5f5f5;
+   background-color: var(--landing-bg);
    height: auto;
    padding: 1rem 0;
 }
@@ -483,7 +493,6 @@ body {
 @media (min-width: 768px) {
    #landing-ofertas-component .nav {
       margin: 0 auto !important;
-      padding: 0;
    }
    #landing-ofertas-component .categories-wrapper {
       padding: 1.5rem 0;
@@ -528,20 +537,20 @@ body {
   text-decoration: none;
 }
 
-#landing-ofertas-component .nav-item {
+#landing-ofertas-component .nav--text .nav-item {
   color: #202020;
   text-decoration: none;
 }
-#landing-ofertas-component .nav-item:hover,
-#landing-ofertas-component .nav-item:visited,
-#landing-ofertas-component .nav-item:active {
+#landing-ofertas-component .nav--text .nav-item:hover,
+#landing-ofertas-component .nav--text .nav-item:visited,
+#landing-ofertas-component .nav--text .nav-item:active {
   color: #202020;
   text-decoration: none;
 }
-#landing-ofertas-component .nav-item--selected,
-#landing-ofertas-component .nav-item--selected:hover,
-#landing-ofertas-component .nav-item--selected:visited,
-#landing-ofertas-component .nav-item--selected:active {
+#landing-ofertas-component .nav--text .nav-item--selected,
+#landing-ofertas-component .nav--text .nav-item--selected:hover,
+#landing-ofertas-component .nav--text .nav-item--selected:visited,
+#landing-ofertas-component .nav--text .nav-item--selected:active {
   color: #fff;
   background-color: #202020;
 }
@@ -628,9 +637,11 @@ body {
 }
 
 /* =============================================
-   Navidad category menu
+   Image category menu (.nav--images)
+   Text mode (.nav--text) keeps the compact
+   .nav-item pills defined above.
    ============================================= */
-#landing-ofertas-component .nav {
+#landing-ofertas-component .nav--images {
    position: sticky;
    top: var(--falabella-header-offset, 0px);
    z-index: 1;
@@ -643,20 +654,20 @@ body {
    padding-bottom: 0.75rem;
    box-sizing: border-box;
 }
-#landing-ofertas-component .nav .category-menu__img {
+#landing-ofertas-component .nav--images .category-menu__img {
    transition: filter 0.2s ease;
 }
-#landing-ofertas-component .nav .category-menu__img:hover {
+#landing-ofertas-component .nav--images .category-menu__img:hover {
    filter: brightness(1.1);
 }
 #landing-ofertas-component
-   .nav
+   .nav--images
    .category-menu__img.category-menu__img--selected {
    outline: none;
 }
 /* Cupones CTA: a plain link at the end of the menu. It deliberately does not
    use .category-menu__img or data-category, so the category filter ignores it. */
-#landing-ofertas-component .nav .category-menu__cta {
+#landing-ofertas-component .nav--images .category-menu__cta {
    flex: 0 0 auto;
    align-self: stretch;
    display: inline-flex;
@@ -676,35 +687,35 @@ body {
    white-space: nowrap;
    transition: background-color 0.2s ease;
 }
-#landing-ofertas-component .nav .category-menu__cta:hover {
+#landing-ofertas-component .nav--images .category-menu__cta:hover {
    background-color: rgb(22, 214, 0);
 }
-#landing-ofertas-component .nav .category-menu__cta:focus-visible {
+#landing-ofertas-component .nav--images .category-menu__cta:focus-visible {
    outline: 2px solid #aad500;
    outline-offset: 2px;
 }
 /* Forces Mont over any host-page rule that targets links/buttons with more
    specificity (Falabella's stylesheet is loaded before this component). */
-#landing-ofertas-component .nav a.category-menu__cta {
+#landing-ofertas-component .nav--images a.category-menu__cta {
    font-family: 'Mont', 'Montserrat', 'Lato', Arial, sans-serif !important;
    font-weight: 700 !important;
 }
 @media (min-width: 1024px) {
-   #landing-ofertas-component .nav .category-menu__cta {
+   #landing-ofertas-component .nav--images .category-menu__cta {
       align-self: stretch;
       border-radius: 17px;
       padding: 0 24px;
    }
 }
 @media (max-width: 1023px) {
-   #landing-ofertas-component .nav .category-menu__cta {
+   #landing-ofertas-component .nav--images .category-menu__cta {
       align-self: stretch;
       padding: 0 16px;
       font-size: 12px;
    }
 }
 @media (min-width: 1024px) {
-   #landing-ofertas-component .nav {
+   #landing-ofertas-component .nav--images {
       position: sticky;
       top: var(--falabella-header-offset, 0px);
       z-index: 1;
@@ -722,14 +733,14 @@ body {
       overflow: visible;
       scroll-snap-type: none;
    }
-   #landing-ofertas-component .nav .category-menu__img {
+   #landing-ofertas-component .nav--images .category-menu__img {
       width: auto;
       height: 60px;
       flex: 0 0 auto;
    }
 }
 @media (max-width: 1023px) {
-   #landing-ofertas-component .nav {
+   #landing-ofertas-component .nav--images {
       width: 100%;
       max-width: none;
       margin-left: 0;
@@ -737,7 +748,7 @@ body {
       padding-left: 2.5vw;
       padding-right: 2.5vw;
    }
-   #landing-ofertas-component .nav .category-menu__img {
+   #landing-ofertas-component .nav--images .category-menu__img {
       flex: 0 0 26vw;
       width: 26vw;
       height: auto;
@@ -782,10 +793,4 @@ body {
 #landing-ofertas-component .back-to-top:focus-visible {
    outline: 2px solid #aad500;
    outline-offset: 2px;
-}
-
-/* Navidad: hide the "Cupones aquí" CTA without removing it from the DOM.
-   Declared last so it wins over the menu button styles above. */
-#landing-ofertas-component .nav .category-menu__cta {
-   display: none;
 }

@@ -1,0 +1,65 @@
+{
+  "id": "black",
+  "name": "Black Event",
+  "dataUrl": "https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp",
+  "menu": {
+    "mode": "images",
+    "cta": {
+      "label": "Cupones aquí",
+      "href": "https://www.falabella.com.co/falabella-co/page/cuponera"
+    },
+    "items": [
+      {
+        "key": "VERTODO",
+        "label": "Ver todo",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt917bc8e1901e3dff/6afc570f766ec7506d52845c/Buttonbanner1-ofertas-desk.jpg",
+        "default": true
+      },
+      {
+        "key": "TECNO",
+        "label": "Tecno",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb3b2abb858269eee/6afc570f671008873ecf1eb1/Buttonbanner2-tecnologia-desk.jpg"
+      },
+      {
+        "key": "BELLEZA",
+        "label": "Belleza",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt361bd6b68d0b01de/6afc570f4a4ae3634ef9753e/Buttonbanner7-belleza-desk.jpg"
+      },
+      {
+        "key": "HOMBRE",
+        "label": "Hombre",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5296ac41db36eded/6afc570f77abc48249d3a547/Buttonbanner4-hombre-desk.jpg"
+      },
+      {
+        "key": "MUJER",
+        "label": "Mujer",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt94565827ceba8044/6afc570e84d6835e6b38c07d/Buttonbanner3-mujer-desk.jpg"
+      },
+      {
+        "key": "HOGAR",
+        "label": "Hogar",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb6e4e5cd973c7669/6afc570f41bf97ab468a362a/Buttonbanner8-hogar-desk.jpg"
+      },
+      {
+        "key": "JUGUETES",
+        "label": "Juguetes",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt97fb3391419c74d2/6afc570edeedcd3aa76ee2d2/Buttonbanner5-juguetes-desk.jpg"
+      }
+    ]
+  },
+  "banners": [
+    {
+      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt41e2e6a6c96b73e3/6b105b2680e541348047ccaa/CrossBanner_home_black_cupon2_desk_–_1.jpg",
+      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5239bc40fcf26bd7/6b105b26456a431e49136d5c/CrossBanner_home_black_cupon2_MOB_–_1.jpg",
+      "alt": "Cupones Black Falabella"
+    },
+    {
+      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt3915b299562ddafa/6afcab204780233e58c83462/Header_landing_ofertas_blackfriday_desk.jpg",
+      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74291cc1f586e656/6afcab20eaf5cf3e6a12f33e/Header_landing_ofertas_blackfriday_mob.jpg",
+      "alt": "Landing Ofertas Promociones Falabella 2026"
+    }
+  ],
+  "flags": {
+    "hideCouponsCta": false
+  }
+}

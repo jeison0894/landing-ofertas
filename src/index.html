@@ -7,15 +7,18 @@
    </head>
    <body>
       <div id="landing-ofertas-component">
-         <link rel="stylesheet" href="https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/bltbfbb003a6e83da28/6afbaefa612ac0155b90917a/style.css" />
+         <link rel="stylesheet" href="./style.css" />
          <style>
-            #landing-ofertas-component .category-menu__img {
+            /* Image menu only. Text mode uses .nav-item styles in style.css. */
+            #landing-ofertas-component .nav--images .category-menu__img {
                height: 48px;
                width: auto;
                cursor: pointer;
                border-radius: 7px;
             }
-            #landing-ofertas-component .category-menu__img--selected {
+            #landing-ofertas-component
+               .nav--images
+               .category-menu__img--selected {
                outline: 2px solid #aad500;
                outline-offset: 2px;
             }
@@ -38,116 +41,20 @@
                }
             })()
          </script>
-       <!--   <picture>
-            <source
-               media="(min-width: 768px)"
-               srcset="
-                  https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt3bf3393f4b8c6027/6a112eaa2e3d2d9b37636a94/Cross-Lo-ultimo-llega-primero-dk.webp?auto=webp&amp;quality=70&amp;width=90p
-               " />
-            <img
-               class="banner"
-               src="https://images.falabella.com/v3/assets/blt088e6fffbba20f16/blt4f9554165cdd1022/6a10de1aa4462d78604703a9/crossbanner-Lo-ultimo-llega-primero-mb.webp?auto=webp&amp;quality=70&amp;width=90p"
-               alt="Landing Ofertas Promociones Falabella 2026"
-               loading="eager"
-               fetchpriority="high"
-               decoding="async" />
-         </picture> -->
-          <picture class="isHiddenBeforeLoader">
-            <source
-               media="(min-width: 768px)"
-               srcset="
-          https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt41e2e6a6c96b73e3/6b105b2680e541348047ccaa/CrossBanner_home_black_cupon2_desk_–_1.jpg
-               " />
-            <img
-               class="banner"
-               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5239bc40fcf26bd7/6b105b26456a431e49136d5c/CrossBanner_home_black_cupon2_MOB_–_1.jpg"
-               alt="Cupones Black Falabella"
-               loading="eager"
-               fetchpriority="high"
-               decoding="async" />
-         </picture>
-
-          <picture class="isHiddenBeforeLoader">
-            <source
-               media="(min-width: 768px)"
-               srcset="
-          https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt3915b299562ddafa/6afcab204780233e58c83462/Header_landing_ofertas_blackfriday_desk.jpg
-               " />
-            <img
-               class="banner"
-               src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74291cc1f586e656/6afcab20eaf5cf3e6a12f33e/Header_landing_ofertas_blackfriday_mob.jpg"
-               alt="Landing Ofertas Promociones Falabella 2026"
-               loading="eager"
-               fetchpriority="high"
-               decoding="async" />
-         </picture>
-
+         <!-- BANNERS: injected by tools/build.js from campaign.banners.
+              Empty for campaigns without banners (e.g. Navidad). -->
          <div class="loader" id="loader">
             <div class="loader__spinner"></div>
          </div>
 
          <div class="main-container">
-            <!-- <nav class="nav u-max-width"></nav> -->
+            <!-- CATEGORY_MENU: injected by tools/build.js from campaign.menu.
+                 Text mode leaves the nav empty; the script renders .nav-item
+                 links after the catalog loads. Image mode injects the buttons. -->
             <nav
                class="nav u-max-width isHiddenBeforeLoader"
-               aria-label="Categorías de productos">
-               <a
-                  class="category-menu__cta"
-                  href="https://www.falabella.com.co/falabella-co/page/cuponera"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Cupones aquí</a
-               >
-               <img
-                  class="category-menu__img category-menu__img--selected"
-                  data-category="all"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt917bc8e1901e3dff/6afc570f766ec7506d52845c/Buttonbanner1-ofertas-desk.jpg"
-                  alt="Ver todo"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Tecno"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb3b2abb858269eee/6afc570f671008873ecf1eb1/Buttonbanner2-tecnologia-desk.jpg"
-                  alt="Tecno"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Belleza"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt361bd6b68d0b01de/6afc570f4a4ae3634ef9753e/Buttonbanner7-belleza-desk.jpg"
-                  alt="Belleza"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Hombre"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt5296ac41db36eded/6afc570f77abc48249d3a547/Buttonbanner4-hombre-desk.jpg"
-                  alt="Hombre"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Mujer"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt94565827ceba8044/6afc570e84d6835e6b38c07d/Buttonbanner3-mujer-desk.jpg"
-                  alt="Mujer"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Hogar"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltb6e4e5cd973c7669/6afc570f41bf97ab468a362a/Buttonbanner8-hogar-desk.jpg"
-                  alt="Hogar"
-                  role="button"
-                  tabindex="0" />
-               <img
-                  class="category-menu__img"
-                  data-category="Juguetes"
-                  src="https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt97fb3391419c74d2/6afc570edeedcd3aa76ee2d2/Buttonbanner5-juguetes-desk.jpg"
-                  alt="Juguetes"
-                  role="button"
-                  tabindex="0" />
-            </nav>
+               data-menu
+               aria-label="Categorías de productos"></nav>
 
             <section class="categories-wrapper isHiddenBeforeLoader">
                <section class="categories-container u-max-width"></section>

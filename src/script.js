@@ -1,11 +1,24 @@
 ;(() => {
    'use strict'
 
-   console.log('123')
+   // ------------------------------------------------------------------
+   // Campaign configuration
+   //
+   // tools/build.js injects window.__LANDING_CONFIG__ before this script.
+   // The fallbacks below describe the normal view, so src/ still runs on its
+   // own during development.
+   //
+   // menu.items[].key is the uppercase product category (VERTODO means "all").
+   // ------------------------------------------------------------------
+   const CONFIG = window.__LANDING_CONFIG__ || {}
+   const MENU_MODE =
+      CONFIG.menu && CONFIG.menu.mode === 'images' ? 'images' : 'text'
+   const FLAGS = CONFIG.flags || {}
 
-   // Standalone script: CSS is static (./style.css), no runtime CSS loading.
-   // Navidad campaign: remote catalog hosted in Contentstack.
    const PRODUCTS_DATA_URL =
+      new URLSearchParams(window.location.search).get('data') ||
+      window.LANDING_PRODUCTS_URL ||
+      CONFIG.dataUrl ||
       'https://assets.contentstack.io/v3/assets/blt088e6fffbba20f16/blt68ea526afb7decb2/6b108d487b1d459c96c5bfbd/data_navidad.json'
 
    // Builds that embed the catalog inline (Back_Urgency.html) expose the whole
@@ -14,7 +27,7 @@
       ? window.__LANDING_PRODUCTS__
       : null
 
-   const CATEGORY_LABELS = {
+   const DEFAULT_CATEGORY_LABELS = {
       VERTODO: 'Ver Todo',
       TECNO: 'Tecno',
       BELLEZA: 'Belleza',
@@ -24,9 +37,19 @@
       JUGUETES: 'Juguetes',
    }
 
+   const CATEGORY_LABELS =
+      CONFIG.menu && Array.isArray(CONFIG.menu.items)
+         ? Object.fromEntries(
+              CONFIG.menu.items.map((item) => [
+                 String(item.key).toUpperCase(),
+                 item.label,
+              ]),
+           )
+         : DEFAULT_CATEGORY_LABELS
+
    // Badge styles keyed by the product's offerState. SOLO_X is special-cased:
    // it becomes a live countdown and flips to EXPIRADA when time runs out.
-   const PRODUCT_STATES = {
+   const DEFAULT_PRODUCT_STATES = {
       LANZAMIENTO: {
          bgColor: '#AAD500',
          textColor: '#000',
@@ -77,6 +100,12 @@
          textColor: '#fff',
          displayText: '',
       },
+   }
+
+   // Campaign states extend (and may override) the shared defaults.
+   const PRODUCT_STATES = {
+      ...DEFAULT_PRODUCT_STATES,
+      ...(CONFIG.states || {}),
    }
 
    // ------------------------------------------------------------------
@@ -567,6 +596,12 @@
       const productsContainer = $('.categories-container')
       const template = byId('product-template')
       const activeCountdownTimers = new Map()
+      const navContainer = $('.nav')
+
+      // The modifier drives the menu CSS: .nav--text (pills) or
+      // .nav--images (category artwork). The build sets it too; doing it here
+      // keeps src/ previewable without a build.
+      if (navContainer) navContainer.classList.add(`nav--${MENU_MODE}`)
 
       // Mirror of the CSS grid rules (.u-max-width, .categories-container
       // breakpoints and card contain-intrinsic-size tiers) so the catalog area
@@ -643,6 +678,7 @@
             }
 
             renderAllProducts(vertodoProducts)
+            if (MENU_MODE === 'text') renderTextMenu(productMap)
             setupCategoryNav(productMap)
          } catch (error) {
             console.error('System error:', error)
@@ -744,6 +780,35 @@
                   PRODUCT_STATES,
                )
             })
+      }
+
+      // TEXT MENU
+      // Same contract as the original base view: only categories with products
+      // are rendered, plus "Ver todo". Image mode uses the injected buttons.
+      function renderTextMenu(productMap) {
+         if (!navContainer) return
+
+         const fragment = document.createDocumentFragment()
+
+         Object.keys(CATEGORY_LABELS).forEach((categoryKey) => {
+            const hasProducts =
+               productMap[categoryKey] && productMap[categoryKey].length > 0
+
+            if (categoryKey === 'VERTODO' || hasProducts) {
+               const link = document.createElement('a')
+               link.href = `#${categoryKey.replace(/\s+/g, '')}`
+               link.classList.add('nav-item')
+               link.textContent = CATEGORY_LABELS[categoryKey] || ''
+
+               if (categoryKey === 'VERTODO')
+                  link.classList.add('nav-item--selected')
+
+               fragment.appendChild(link)
+            }
+         })
+
+         navContainer.innerHTML = ''
+         navContainer.appendChild(fragment)
       }
 
       // FILTER — HashMap O(1) + display toggle, zero extra network requests
@@ -997,15 +1062,32 @@
       }
 
       // NAVIGATION
-      // The menu is a static set of category images; each click filters the
-      // catalog using its data-category attribute. "all" clears the filter.
+      // Text mode binds the .nav-item links rendered above. Image mode binds
+      // the static category images, filtering by their data-category value.
       function setupCategoryNav(productMap) {
+         if (MENU_MODE === 'text') {
+            $$('.nav-item').forEach((item) => {
+               item.addEventListener('click', (event) => {
+                  event.preventDefault()
+
+                  const hash = item.getAttribute('href').replace('#', '')
+
+                  $$('.nav-item').forEach((nav) =>
+                     nav.classList.remove('nav-item--selected'),
+                  )
+                  item.classList.add('nav-item--selected')
+
+                  filterByCategory(hash, productMap)
+               })
+            })
+            return
+         }
+
          const menuImages = $$('.category-menu__img')
 
          const applyCategory = (image) => {
-            const category = image.dataset.category || 'all'
-            const filterKey =
-               category === 'all' ? 'VERTODO' : category.toUpperCase()
+            const category = (image.dataset.category || 'all').toUpperCase()
+            const filterKey = category === 'ALL' ? 'VERTODO' : category
 
             menuImages.forEach((item) =>
                item.classList.remove('category-menu__img--selected'),
@@ -1030,7 +1112,17 @@
       fetchAndProcessProducts()
    }
 
+   // Campaign flags change presentation only, never behavior.
+   function applyCampaignFlags() {
+      if (FLAGS.hideCouponsCta) {
+         $$('.category-menu__cta').forEach((cta) => {
+            cta.style.display = 'none'
+         })
+      }
+   }
+
    function run() {
+      applyCampaignFlags()
       init()
       setupStickyMenuOffset()
       setupSeoToggle()

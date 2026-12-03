@@ -1,9 +1,0 @@
-[
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt4a2c62b54912a81f/6b1075b8175b8e9eea4b01a7/Buttonbanner1-tecnologia.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blta8dd347c3ebd9d27/6b1075b84bd60fd960d0f770/Buttonbanner2-belleza.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltbfbba698459ec293/6b1075b87b1d45ac71c5bef6/Buttonbanner3-hombre.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt10117f3b89ada6a1/6b1075b70ad6ef3d10d34c7a/Buttonbanner4-mujer.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt82988a38691668ff/6b1075b71312d11a9b311d59/Buttonbanner5-hogar.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt0621335ac82eb1f7/6b1075b8c5d7796d1dae34be/Buttonbanner6-juguetes.jpg",
-    "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt73aa1da8357536ad/6b1075b83893239639ea4291/Buttonbanner7-vertodo.jpg"
-]
