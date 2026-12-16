@@ -420,12 +420,11 @@ body {
    margin-top: 1rem;
 }
 #landing-ofertas-component .loader {
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   height: 40px;
+   display: block;
+   padding: 2rem 0;
 }
 #landing-ofertas-component .loader__spinner {
+   margin: 0 auto;
    width: 40px;
    height: 40px;
    border: 3px solid #f0f0f0;
@@ -749,8 +748,8 @@ body {
       padding-right: 2.5vw;
    }
    #landing-ofertas-component .nav--images .category-menu__img {
-      flex: 0 0 26vw;
-      width: 26vw;
+      flex: 0 0 27vw;
+      width: 27vw;
       height: auto;
    }
 }

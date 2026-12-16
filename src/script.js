@@ -683,7 +683,6 @@
          } catch (error) {
             console.error('System error:', error)
          } finally {
-            if (loader) loader.remove()
             // Pin the exact rendered height before flipping visibility so the
             // reveal causes no geometry change even if the estimate was imprecise.
             if (catalogLoaded && catalogContainer) {
@@ -694,9 +693,12 @@
             if (!catalogLoaded) {
                showCatalogFallback()
             }
+            // Reveal the page first and drop the loader right after, so both
+            // happen in the same paint instead of the spinner overlapping content.
             $$('.isHiddenBeforeLoader').forEach((el) => {
                el.classList.remove('isHiddenBeforeLoader')
             })
+            if (loader) loader.remove()
             // Lets the host know the catalog finished (success or fallback) so it
             // can measure the component's final height.
             document.dispatchEvent(new CustomEvent('productsReady'))

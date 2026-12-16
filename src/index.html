@@ -11,7 +11,7 @@
          <style>
             /* Image menu only. Text mode uses .nav-item styles in style.css. */
             #landing-ofertas-component .nav--images .category-menu__img {
-               height: 48px;
+               height: 50px;
                width: auto;
                cursor: pointer;
                border-radius: 7px;
@@ -41,8 +41,12 @@
                }
             })()
          </script>
-         <!-- BANNERS: injected by tools/build.js from campaign.banners.
-              Empty for campaigns without banners (e.g. Navidad). -->
+         <!-- Banner(s) stay hidden with the rest of the page until the
+              catalog is ready, so the loader is the only thing visible. -->
+         <div class="banners isHiddenBeforeLoader">
+            <!-- BANNERS: injected by tools/build.js from campaign.banners.
+                 Empty for campaigns without banners (e.g. Navidad). -->
+         </div>
          <div class="loader" id="loader">
             <div class="loader__spinner"></div>
          </div>
