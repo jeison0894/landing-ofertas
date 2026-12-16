@@ -1,7 +1,7 @@
 {
   "id": "navidad",
   "name": "Navidad",
-  "dataUrl": "/staging/navidad/data.json",
+  "dataUrl": "https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp",
   "menu": {
     "mode": "images",
     "cta": {
@@ -12,7 +12,7 @@
       {
         "key": "VERTODO",
         "label": "Ver todo",
-        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt73aa1da8357536ad/6b1075b83893239639ea4291/Buttonbanner7-vertodo.jpg",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltd08bd134394969e6/6b11629e9759ba0dcd70f0a7/Buttonbanner7-vertodo.jpg",
         "default": true
       },
       {
@@ -48,7 +48,11 @@
     ]
   },
   "banners": [
-
+    {
+      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74addaad555e1b22/6b1ad6bd2d471aed8e601154/Header_landing_ofertas_Navidad_desk2.jpg",
+      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt634cc2cac894da8f/6b1ad6bdafae8d431ada4216/Header_landing_ofertas_Navidad_mob2.jpg",
+      "alt": "Navidad Falabella"
+    }
   ],
   "flags": {
     "hideCouponsCta": true

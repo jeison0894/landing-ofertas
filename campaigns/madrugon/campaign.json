@@ -1,0 +1,60 @@
+{
+  "id": "madrugon",
+  "name": "Madrugon",
+  "dataUrl": "https://mcrtlgjr-g-gwpsc952zwcc7q2vy.pub.sfmc-content.com/bffk3mfe4rp",
+  "menu": {
+    "mode": "images",
+    "cta": {
+      "label": "Cupones aquí",
+      "href": "https://www.falabella.com.co/falabella-co/page/cuponera"
+    },
+    "items": [
+      {
+        "key": "VERTODO",
+        "label": "Ver todo",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltd08bd134394969e6/6b11629e9759ba0dcd70f0a7/Buttonbanner7-vertodo.jpg",
+        "default": true
+      },
+      {
+        "key": "TECNO",
+        "label": "Tecno",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt4a2c62b54912a81f/6b1075b8175b8e9eea4b01a7/Buttonbanner1-tecnologia.jpg"
+      },
+      {
+        "key": "BELLEZA",
+        "label": "Belleza",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blta8dd347c3ebd9d27/6b1075b84bd60fd960d0f770/Buttonbanner2-belleza.jpg"
+      },
+      {
+        "key": "HOMBRE",
+        "label": "Hombre",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltbfbba698459ec293/6b1075b87b1d45ac71c5bef6/Buttonbanner3-hombre.jpg"
+      },
+      {
+        "key": "MUJER",
+        "label": "Mujer",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt10117f3b89ada6a1/6b1075b70ad6ef3d10d34c7a/Buttonbanner4-mujer.jpg"
+      },
+      {
+        "key": "HOGAR",
+        "label": "Hogar",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt82988a38691668ff/6b1075b71312d11a9b311d59/Buttonbanner5-hogar.jpg"
+      },
+      {
+        "key": "JUGUETES",
+        "label": "Juguetes",
+        "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt0621335ac82eb1f7/6b1075b8c5d7796d1dae34be/Buttonbanner6-juguetes.jpg"
+      }
+    ]
+  },
+  "banners": [
+   {
+      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltbd2ad198fc549ac6/6b1c2680ae3ac180e1892c8b/Header_landing_ofertas_Madrugon_desk3.jpg",
+      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt62e9e351cf3099f8/6b1c26448a3ca16c4c699a6f/Header_landing_ofertas_Madrugon_mob3.jpg",
+      "alt": "Madrugón Falabella"
+    }
+  ],
+  "flags": {
+    "hideCouponsCta": true
+  }
+}
