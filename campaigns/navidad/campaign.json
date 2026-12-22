@@ -44,13 +44,21 @@
         "key": "JUGUETES",
         "label": "Juguetes",
         "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt0621335ac82eb1f7/6b1075b8c5d7796d1dae34be/Buttonbanner6-juguetes.jpg"
+      },
+      {
+        "key": "DEPORTES",
+        "label": "Deportes"
+      },
+      {
+        "key": "ESCOLAR",
+        "label": "Regreso a clases"
       }
     ]
   },
   "banners": [
     {
-      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt74addaad555e1b22/6b1ad6bd2d471aed8e601154/Header_landing_ofertas_Navidad_desk2.jpg",
-      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt634cc2cac894da8f/6b1ad6bdafae8d431ada4216/Header_landing_ofertas_Navidad_mob2.jpg",
+      "desktop": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/bltf6ebdbe8fecb6db5/6b2aff5177cc072cbd2af327/Header_landing-ofertas-Navidad-lo-ultimo_desk-1.png",
+      "mobile": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt0b43528f74f921fd/6b2aff5081cc6b72d132e21c/Header_landing-ofertas-Navidad-lo-ultimo_desk.png",
       "alt": "Navidad Falabella"
     }
   ],

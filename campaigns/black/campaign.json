@@ -44,6 +44,14 @@
         "key": "JUGUETES",
         "label": "Juguetes",
         "image": "https://images.contentstack.io/v3/assets/blt088e6fffbba20f16/blt97fb3391419c74d2/6afc570edeedcd3aa76ee2d2/Buttonbanner5-juguetes-desk.jpg"
+      },
+      {
+        "key": "DEPORTES",
+        "label": "Deportes"
+      },
+      {
+        "key": "ESCOLAR",
+        "label": "Regreso a clases"
       }
     ]
   },

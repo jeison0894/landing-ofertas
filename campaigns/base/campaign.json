@@ -11,7 +11,9 @@
       { "key": "HOMBRE", "label": "Hombre" },
       { "key": "MUJER", "label": "Mujer" },
       { "key": "HOGAR", "label": "Hogar" },
-      { "key": "JUGUETES", "label": "Juguetes" }
+      { "key": "JUGUETES", "label": "Juguetes" },
+      { "key": "DEPORTES", "label": "Deportes" },
+      { "key": "ESCOLAR", "label": "Regreso a clases" }
     ]
   },
   "banners": [

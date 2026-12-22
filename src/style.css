@@ -755,6 +755,59 @@ body {
 }
 
 /* =============================================
+   Text category menu sticky behavior
+   Same sticky menu contract as .nav--images, without artwork buttons.
+   ============================================= */
+#landing-ofertas-component .nav--text {
+   position: sticky;
+   top: var(--falabella-header-offset, 0px);
+   z-index: 1;
+   background-color: #fff;
+   width: 100%;
+   max-width: none;
+   margin-left: auto;
+   margin-right: auto;
+   padding-top: 0.75rem;
+   padding-bottom: 0.75rem;
+   box-sizing: border-box;
+   /* No snapping: with pills, snap-to-start cancels the left padding on
+      mobile and pushes the first item against the viewport edge. */
+   scroll-snap-type: none;
+}
+@media (min-width: 1024px) {
+   #landing-ofertas-component .nav--text {
+      position: sticky;
+      top: var(--falabella-header-offset, 0px);
+      z-index: 1;
+      background-color: #fff;
+      width: 100%;
+      max-width: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      padding-left: 0;
+      padding-right: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+   }
+}
+@media (max-width: 1023px) {
+   #landing-ofertas-component .nav--text {
+      width: 100%;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      /* Same side gutter as .u-max-width (95% centered) so the pills align
+         with the product grid. */
+      padding-left: 2.5%;
+      padding-right: 2.5%;
+   }
+}
+
+/* =============================================
    Back to top button
    ============================================= */
 #landing-ofertas-component .back-to-top {

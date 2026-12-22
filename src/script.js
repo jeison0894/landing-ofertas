@@ -35,6 +35,8 @@
       MUJER: 'Mujer',
       HOGAR: 'Hogar',
       JUGUETES: 'Juguetes',
+      DEPORTES: 'Deportes',
+      ESCOLAR: 'Regreso a clases',
    }
 
    const CATEGORY_LABELS =
@@ -1080,6 +1082,7 @@
                   item.classList.add('nav-item--selected')
 
                   filterByCategory(hash, productMap)
+                  scrollToCategoryMenu()
                })
             })
             return

@@ -82,6 +82,9 @@ function renderImageMenu(menu) {
    }
 
    menu.items.forEach((item) => {
+      // Items without an image (e.g. text-menu-only categories) have no
+      // button in image mode, but still count as valid categories.
+      if (!item.image) return
       const selected = item.default ? ' category-menu__img--selected' : ''
       parts.push(`               <img
                   class="category-menu__img${selected}"
@@ -121,12 +124,12 @@ function validateCampaign(campaign, id) {
          fail(`banners[${index}] needs desktop and mobile URLs`)
    })
 
-   if (campaign.menu.mode === 'images') {
-      campaign.menu.items.forEach((item, index) => {
-         if (!item.key || !item.label || !item.image)
-            fail(`menu.items[${index}] needs key, label and image`)
-      })
-   }
+   campaign.menu.items.forEach((item, index) => {
+      if (!item.key || !item.label)
+         fail(`menu.items[${index}] needs key and label`)
+      if (campaign.menu.mode === 'images' && 'image' in item && !item.image)
+         fail(`menu.items[${index}] image is empty`)
+   })
 }
 
 function build(id) {

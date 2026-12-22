@@ -82,7 +82,7 @@ Campos:
 - `name` — Nombre visible de la campaña.
 - `dataUrl` — Endpoint del catálogo de productos.
 - `menu.mode` — `"text"` (menú sin íconos, vista normal) o `"images"` (botones de categoría con imagen).
-- `menu.items` — Categorías. `key` debe ser la categoría del Excel en mayúsculas; `VERTODO` muestra todo. En modo `images` cada item requiere `image`; `default: true` marca el botón seleccionado.
+- `menu.items` — Categorías. `key` debe ser la categoría del Excel en mayúsculas; `VERTODO` muestra todo. En modo `images` solo se dibujan como botón los items que tengan `image`; los que no la tengan siguen siendo categorías válidas pero solo aparecen como botón en el menú de texto. `default: true` marca el botón seleccionado.
 - `menu.cta` — Opcional. Enlace de cupones (`label`, `href`).
 - `banners` — Lista de banners con `desktop` y `mobile`. Puede estar vacía.
 - `flags.hideCouponsCta` — Oculta el CTA de cupones del menú.
